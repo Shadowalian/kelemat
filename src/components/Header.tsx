@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-const logoUrl = 'https://raw.githubusercontent.com/corporate0828-bot/kalbhairav-digital/90625502b1b8942bf7f9789430d2bc6a0624444c/WhatsApp%20Image%202026-06-16%20at%2022.42.34.jpeg';
+const logoUrl = '/assets/kelemat-brand-bg.png';
 import { 
   Printer, 
   Menu, 
@@ -84,13 +84,14 @@ export default function Header({
   const navItems = [
     { id: 'home', label: 'Home', icon: Compass },
     { id: 'services', label: 'Services', icon: BookOpen },
-    { id: 'gallery', label: 'Pinterest Album', icon: FolderHeart },
-    { id: 'custom', label: 'AI c-card Custom Design', icon: Sparkles },
+    { id: 'gallery', label: 'Gallery', icon: FolderHeart },
+    { id: 'about', label: 'About Us', icon: Info },
+    { id: 'custom', label: 'Custom Design', icon: Sparkles },
     { id: 'contact', label: 'Contact', icon: Contact },
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled || isServicesHovered ? 'py-3 bg-[#05070c]/95 backdrop-blur-xl border-b border-purple-500/10' : 'py-5 bg-transparent'}`} id="navbar">
+    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled || isServicesHovered ? 'py-3 bg-white/18 backdrop-blur-xl border-b border-white/30 shadow-lg shadow-emerald-500/10' : 'py-5 bg-transparent'}`} id="navbar">
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between relative">
         {/* Logo */}
         <div 
@@ -98,20 +99,20 @@ export default function Header({
           className="flex items-center gap-3 cursor-pointer group"
           id="nav-logo"
         >
-          <div className="w-10 h-10 rounded-xl overflow-hidden bg-black/45 border border-purple-500/30 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:rotate-4 shadow-lg shadow-purple-500/10 shrink-0">
+          <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/12 backdrop-blur-sm border border-amber-500/30 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:rotate-4 shadow-lg shadow-emerald-500/10 shrink-0">
             <img 
               src={logoUrl} 
-              alt="Kalbhairav Logo" 
+              alt="Kelemat Logo" 
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-heading font-bold text-xl tracking-wide bg-gradient-to-r from-white via-slate-100 to-purple-400 bg-clip-text text-transparent group-hover:text-purple-300">
-              KALBHAIRAV
+            <span className="font-heading font-bold text-xl tracking-wide bg-gradient-to-r from-amber-200 via-white to-emerald-400 bg-clip-text text-transparent">
+              KELEMAT
             </span>
-            <span className="text-[10px] font-mono tracking-widest text-purple-400 font-bold -mt-1 uppercase">
-              Digital Printing Press
+            <span className="text-[10px] font-mono tracking-widest text-amber-400/90 font-bold -mt-1 uppercase">
+              Printing Press
             </span>
           </div>
         </div>
@@ -120,7 +121,7 @@ export default function Header({
         <div className="hidden lg:flex items-center gap-1.5" id="nav-desktop-menu">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activeTab === item.id;
+            const isActive = activeTab === item.id || (item.id === 'about' && activeTab === 'home');
             const isServicesBtn = item.id === 'services';
             
             return (
@@ -136,16 +137,16 @@ export default function Header({
                 }}
                 onMouseEnter={isServicesBtn ? handleMouseEnter : undefined}
                 onMouseLeave={isServicesBtn ? handleMouseLeave : undefined}
-                className={`relative px-4 py-2 rounded-full font-heading text-[13.5px] font-medium tracking-wide transition-all duration-300 flex items-center gap-2 hover:text-white ${isActive ? 'text-white' : 'text-slate-400 hover:bg-white/5'}`}
+                className={`relative px-4 py-2 rounded-full font-heading text-[13.5px] font-medium tracking-wide transition-all duration-300 flex items-center gap-2 hover:text-white ${isActive ? 'text-white' : 'text-white/85 hover:bg-white/20'}`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeBubble"
-                    className="absolute inset-0 bg-gradient-to-r from-purple-950 to-indigo-950/80 border border-purple-500/30 rounded-full -z-10"
+                    className="absolute inset-0 bg-gradient-to-r from-emerald-950 to-teal-950/80 border border-emerald-500/30 rounded-full -z-10"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
-                <Icon className={`w-4 h-4 ${isActive ? 'text-purple-400' : 'text-slate-500 group-hover:text-purple-400'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-white/75 group-hover:text-emerald-400'}`} />
                 <span className="capitalize">{item.label.split(' ')[1] || item.label}</span>
               </button>
             );
@@ -157,7 +158,7 @@ export default function Header({
           <button 
             type="button"
             onClick={() => { setActiveTab('admin'); setIsServicesHovered(false); }}
-            className={`px-4.5 py-2 rounded-full font-heading text-[13.5px] font-bold tracking-wide transition-all duration-300 flex items-center gap-2 border border-purple-500/30 text-purple-300 hover:text-white hover:bg-purple-600 hover:border-purple-600 box-glow-purple ${activeTab === 'admin' ? 'bg-purple-600 text-white' : 'bg-transparent'}`}
+            className={`px-4.5 py-2 rounded-full font-heading text-[13.5px] font-bold tracking-wide transition-all duration-300 flex items-center gap-2 border border-emerald-500/30 text-emerald-300 hover:text-white hover:bg-red-600 hover:border-red-600 box-glow-emerald ${activeTab === 'admin' ? 'bg-red-600 text-white' : 'bg-transparent'}`}
           >
             <LayoutDashboard className="w-4 h-4" />
             <span>{isAdminLoggedIn ? 'Dashboard' : 'Admin'}</span>
@@ -168,7 +169,7 @@ export default function Header({
         <div className="lg:hidden flex items-center gap-4">
           <button
             onClick={() => setActiveTab('admin')}
-            className={`p-2 rounded-lg border border-purple-500/15 text-purple-400 hover:bg-white/5 ${activeTab === 'admin' ? 'bg-purple-950/50' : ''}`}
+            className={`p-2 rounded-lg border border-emerald-500/15 text-emerald-400 hover:bg-white/20 ${activeTab === 'admin' ? 'bg-emerald-950/50' : ''}`}
             aria-label="Admin console"
           >
             <LayoutDashboard className="w-5 h-5" />
@@ -176,7 +177,7 @@ export default function Header({
           
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-lg border border-purple-500/15 text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
+            className="p-2 rounded-lg border border-emerald-500/15 text-white/90 hover:text-white hover:bg-white/20 transition-colors"
             id="mobile-menu-btn"
             aria-label="Toggle menu"
           >
@@ -194,12 +195,12 @@ export default function Header({
               transition={{ duration: 0.15 }}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
-              className="absolute top-full right-0 z-50 w-[840px] max-w-[calc(100vw-3rem)] mt-3 bg-[#03050c]/98 border border-purple-500/25 backdrop-blur-2xl rounded-2xl shadow-2xl overflow-hidden p-5 flex gap-5 box-glow-purple-strong select-none"
+              className="absolute top-full right-0 z-50 w-[840px] max-w-[calc(100vw-3rem)] mt-3 bg-white/10 backdrop-blur-md border border-emerald-500/25 backdrop-blur-2xl rounded-2xl shadow-2xl overflow-hidden p-5 flex gap-5 box-glow-emerald-strong select-none"
               id="mega-menu-popup"
             >
               {/* Left Column Section: 4 departments (like the Bank tabs list) */}
-              <div className="w-[185px] border-r border-purple-500/10 pr-3 flex flex-col justify-start shrink-0 text-left">
-                <span className="font-mono text-purple-400/60 font-bold uppercase tracking-widest text-[10px] pl-2 block mb-3">
+              <div className="w-[185px] border-r border-emerald-500/10 pr-3 flex flex-col justify-start shrink-0 text-left">
+                <span className="font-mono text-emerald-400/60 font-bold uppercase tracking-widest text-[10px] pl-2 block mb-3">
                   Live Division
                 </span>
                 <div className="space-y-1.5 flex-grow">
@@ -214,15 +215,15 @@ export default function Header({
                         }}
                         className={`w-full text-left p-2.5 rounded-xl font-heading transition-all duration-200 flex items-center justify-between group outline-none ${
                           isActive 
-                            ? 'bg-gradient-to-r from-purple-900/40 to-indigo-900/40 border border-purple-500/20 text-white' 
-                            : 'bg-transparent border border-transparent text-slate-400 hover:text-white hover:bg-white/5'
+                            ? 'bg-gradient-to-r from-emerald-900/40 to-teal-900/40 border border-emerald-500/20 text-white' 
+                            : 'bg-transparent border border-transparent text-white/85 hover:text-white hover:bg-white/20'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <div className={`p-2 rounded-lg border transition-all ${
                             isActive
-                              ? 'bg-purple-600/20 border-purple-400/40 text-purple-300'
-                              : 'bg-zinc-900/30 border-white/5 text-slate-500 group-hover:text-purple-400'
+                              ? 'bg-red-600/20 border-emerald-400/40 text-emerald-300'
+                              : 'bg-white/10 backdrop-blur-sm border-white/5 text-white/75 group-hover:text-emerald-400'
                           }`}>
                             {getCategoryIcon(catItem.iconName)}
                           </div>
@@ -230,15 +231,15 @@ export default function Header({
                             <h4 className="font-extrabold text-[12px] uppercase tracking-wide">
                               {catItem.title.split(' ')[0]}
                             </h4>
-                            <span className="text-[9px] text-slate-500 block font-light -mt-0.5">
+                            <span className="text-[9px] text-white/75 block font-light -mt-0.5">
                               {catItem.items.length} Options
                             </span>
                           </div>
                         </div>
                         <ArrowRight className={`w-3.5 h-3.5 ${
                           isActive 
-                            ? 'text-purple-400' 
-                            : 'text-slate-600 opacity-0 group-hover:opacity-100'
+                            ? 'text-emerald-400' 
+                            : 'text-white/60 opacity-0 group-hover:opacity-100'
                         }`} />
                       </button>
                     );
@@ -246,12 +247,12 @@ export default function Header({
                 </div>
 
                 {/* Bottom Assistance widget */}
-                <div className="mt-4 p-3 rounded-xl bg-purple-950/10 border border-purple-500/5">
+                <div className="mt-4 p-3 rounded-xl bg-emerald-950/10 border border-emerald-500/5">
                   <div className="flex items-center gap-1.5 mb-1 text-emerald-400 font-bold font-mono text-[9px] uppercase tracking-wider">
                     <Sparkle className="w-3 h-3 animate-spin duration-3000" />
                     <span>Quality Desk</span>
                   </div>
-                  <p className="text-[10px] text-slate-400 font-light leading-relaxed">
+                  <p className="text-[10px] text-white/85 font-light leading-relaxed">
                     Heavy Heidelberg print-rollers synchronized under custom client specs.
                   </p>
                 </div>
@@ -260,16 +261,16 @@ export default function Header({
               {/* Right Column Section: Subservices Grid list */}
               <div className="flex-grow flex flex-col justify-between" id="mega-menu-grid">
                 <div>
-                  <div className="mb-4 pb-2 border-b border-purple-500/5 flex items-center justify-between text-left">
+                  <div className="mb-4 pb-2 border-b border-emerald-500/5 flex items-center justify-between text-left">
                     <div>
-                      <span className="text-[9px] font-mono font-bold tracking-widest text-[#a855f7] uppercase block">
+                      <span className="text-[9px] font-mono font-bold tracking-widest text-[#10b981] uppercase block">
                         DEPARTMENT Blueprints
                       </span>
                       <h3 className="font-heading font-black text-sm text-white uppercase tracking-wider">
                         {(SERVICES_DATA.find(c => c.id === hoveredCatId) || SERVICES_DATA[0]).title} Services
                       </h3>
                     </div>
-                    <span className="text-[9px] font-mono text-purple-400 font-medium tracking-wide bg-purple-950/40 px-2 py-0.5 rounded border border-purple-500/10 uppercase">
+                    <span className="text-[9px] font-mono text-emerald-400 font-medium tracking-wide bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/10 uppercase">
                       Inspect Demo on Click
                     </span>
                   </div>
@@ -283,34 +284,34 @@ export default function Header({
                           onSelectSubService?.(sub.id);
                           setIsServicesHovered(false);
                         }}
-                        className="group bg-[#04060d]/60 hover:bg-[#0c0f1e]/90 border border-purple-500/5 hover:border-purple-500/35 rounded-xl p-3.5 transition-all duration-300 cursor-pointer flex flex-col justify-between text-left relative overflow-hidden"
+                        className="group bg-white/12 backdrop-blur-md hover:bg-[#0c0f1e]/90 border border-emerald-500/5 hover:border-emerald-500/35 rounded-xl p-3.5 transition-all duration-300 cursor-pointer flex flex-col justify-between text-left relative overflow-hidden"
                       >
                         <div>
                           <div className="flex items-center gap-1.5 mb-1">
-                            <span className="text-[8px] font-mono tracking-widest text-[#a855f7]/60 uppercase font-bold">
+                            <span className="text-[8px] font-mono tracking-widest text-[#10b981]/60 uppercase font-bold">
                               SPEC {String(idx + 1).padStart(2, '0')}
                             </span>
                           </div>
-                          <h4 className="font-heading font-bold text-xs sm:text-[13px] text-white tracking-wide group-hover:text-purple-300 transition-colors">
+                          <h4 className="font-heading font-bold text-xs sm:text-[13px] text-white tracking-wide group-hover:text-emerald-300 transition-colors">
                             {sub.name}
                           </h4>
                         </div>
 
-                        <div className="mt-3.5 pt-2 border-t border-purple-500/5 flex items-center justify-between text-[10px] font-mono font-bold text-slate-500 group-hover:text-white transition-colors">
+                        <div className="mt-3.5 pt-2 border-t border-emerald-500/5 flex items-center justify-between text-[10px] font-mono font-bold text-white/75 group-hover:text-white transition-colors">
                           <span className="uppercase tracking-wider text-[9px]">View Album</span>
-                          <ArrowUpRight className="w-3 h-3 text-[#a855f7]" />
+                          <ArrowUpRight className="w-3 h-3 text-[#10b981]" />
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-purple-500/5 text-left flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">
+                <div className="mt-5 pt-3 border-t border-emerald-500/5 text-left flex items-center justify-between">
+                  <span className="text-[10px] font-mono text-white/75 uppercase tracking-widest">
                     ★ click any option above to view catalog albums
                   </span>
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-purple-400 font-bold uppercase">
-                    <Sparkle className="w-3.5 h-3.5 animate-pulse text-[#a855f7]" />
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 font-bold uppercase">
+                    <Sparkle className="w-3.5 h-3.5 animate-pulse text-[#10b981]" />
                     <span>Professional Albums</span>
                   </div>
                 </div>
@@ -327,12 +328,12 @@ export default function Header({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-black/95 backdrop-blur-xl border-b border-purple-500/15"
+            className="lg:hidden bg-white/20 backdrop-blur-xl backdrop-blur-xl border-b border-emerald-500/15"
           >
              <div className="px-6 py-5 flex flex-col gap-3">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = activeTab === item.id;
+                const isActive = activeTab === item.id || (item.id === 'about' && activeTab === 'home');
                 const isServices = item.id === 'services';
                 
                 return (
@@ -346,14 +347,14 @@ export default function Header({
                           setIsOpen(false);
                         }
                       }}
-                      className={`w-full px-4 py-3 rounded-xl flex items-center justify-between text-left font-heading text-sm font-semibold tracking-wide transition-all ${isActive ? 'bg-gradient-to-r from-purple-900/40 to-indigo-900/20 border border-purple-500/20 text-white' : 'text-slate-400 hover:bg-white/5'}`}
+                      className={`w-full px-4 py-3 rounded-xl flex items-center justify-between text-left font-heading text-sm font-semibold tracking-wide transition-all ${isActive ? 'bg-gradient-to-r from-emerald-900/40 to-teal-900/20 border border-emerald-500/20 text-white' : 'text-white/85 hover:bg-white/20'}`}
                     >
                       <div className="flex items-center gap-3.5">
-                        <Icon className={`w-4.5 h-4.5 ${isActive ? 'text-purple-400' : 'text-slate-500'}`} />
+                        <Icon className={`w-4.5 h-4.5 ${isActive ? 'text-emerald-400' : 'text-white/75'}`} />
                         <span className="capitalize">{item.label}</span>
                       </div>
                       {isServices && (
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180 text-purple-400' : 'text-slate-500'}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180 text-emerald-400' : 'text-white/75'}`} />
                       )}
                     </button>
                     
@@ -361,7 +362,7 @@ export default function Header({
                       <div className="pl-8 pr-4 py-2 flex flex-col gap-2">
                         {SERVICES_DATA.map((catItem) => (
                           <div key={catItem.id} className="space-y-1">
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-400/80 block mt-2">
+                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400/80 block mt-2">
                               {catItem.title}
                             </span>
                             <div className="flex flex-col gap-1.5 pl-2 mt-1">
@@ -372,7 +373,7 @@ export default function Header({
                                     onSelectSubService?.(sub.id);
                                     setIsOpen(false);
                                   }}
-                                  className="text-left text-xs text-slate-400 hover:text-white py-1 font-heading"
+                                  className="text-left text-xs text-white/85 hover:text-white py-1 font-heading"
                                 >
                                   {sub.name}
                                 </button>

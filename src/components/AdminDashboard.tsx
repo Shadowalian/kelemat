@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+﻿import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LayoutDashboard, Lock, User, FileSpreadsheet, Eye, Plus, ShoppingBag, FolderHeart, Trash2, Check, RefreshCw, Layers, ShieldAlert, KeyRound, ArrowRight } from 'lucide-react';
 import { Product, GalleryItem, CustomRequest } from '../types';
@@ -211,23 +211,23 @@ export default function AdminDashboard({
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass-panel rounded-2xl p-6 sm:p-8 border-purple-500/20 box-glow-purple"
+            className="glass-panel rounded-2xl p-6 sm:p-8 border-emerald-500/20 box-glow-emerald"
           >
             <div className="text-center mb-8 relative">
-              <div className="w-12 h-12 rounded-full bg-purple-950/40 border border-purple-500/20 flex items-center justify-center mx-auto mb-4 text-[#a855f7]">
+              <div className="w-12 h-12 rounded-full bg-emerald-950/40 border border-emerald-500/20 flex items-center justify-center mx-auto mb-4 text-[#10b981]">
                 <KeyRound className="w-5.5 h-5.5" />
               </div>
               <h3 className="font-heading font-extrabold text-2xl text-white tracking-wide">
-                Bhairavnath Security
+                Kelemat Security
               </h3>
-              <p className="text-slate-500 text-xs sm:text-sm mt-1">
+              <p className="text-white/75 text-xs sm:text-sm mt-1">
                 Enter your private administrative keys to open the live database.
               </p>
             </div>
 
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-[10.5px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1.5 flex items-center gap-1.5">
+                <label className="block text-[10.5px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1.5 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" /> Username
                 </label>
                 <input
@@ -236,12 +236,12 @@ export default function AdminDashboard({
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="e.g., admin"
-                  className="w-full p-3 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-sm focus:outline-none text-slate-100"
+                  className="w-full p-3 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-sm focus:outline-none text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1.5 flex items-center gap-1.5">
+                <label className="block text-[10.5px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1.5 flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5" /> Password
                 </label>
                 <input
@@ -250,7 +250,7 @@ export default function AdminDashboard({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password keys..."
-                  className="w-full p-3 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-sm focus:outline-none text-slate-100"
+                  className="w-full p-3 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-sm focus:outline-none text-white"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export default function AdminDashboard({
               <button
                 type="submit"
                 disabled={loginBusy}
-                className="w-full py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl text-white font-heading text-xs uppercase font-extrabold tracking-widest hover:scale-[1.01] active:translate-y-0.5 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-emerald-500 hover:to-indigo-500 rounded-xl text-white font-heading text-xs uppercase font-extrabold tracking-widest hover:scale-[1.01] active:translate-y-0.5 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <span>Authorize Access</span>
                 <ArrowRight className="w-4 h-4" />
@@ -284,19 +284,19 @@ export default function AdminDashboard({
         <div className="space-y-10 text-left" id="admin-main-dashboard">
           
           {/* Dashboard Header Panel */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-purple-500/10 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-500/10 pb-6">
             <div>
-              <span className="text-[11px] font-mono font-bold tracking-widest text-[#a855f7] uppercase">
+              <span className="text-[11px] font-mono font-bold tracking-widest text-[#10b981] uppercase">
                 BHAIRAVNATH AUTOMATED COMMAND PANEL
               </span>
               <h2 className="font-heading font-extrabold text-3xl text-white tracking-wide mt-1 flex items-center gap-2.5">
-                <LayoutDashboard className="w-7 h-7 text-purple-400" /> Administrative Console
+                <LayoutDashboard className="w-7 h-7 text-emerald-400" /> Administrative Console
               </h2>
             </div>
 
             <button
               onClick={handleLogout}
-              className="px-4.5 py-2 hover:bg-red-950/20 hover:border-red-500/40 text-red-400 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-purple-500/10 transition-all self-start sm:self-center"
+              className="px-4.5 py-2 hover:bg-red-950/20 hover:border-red-500/40 text-red-400 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-emerald-500/10 transition-all self-start sm:self-center"
             >
               Sign Out
             </button>
@@ -307,61 +307,61 @@ export default function AdminDashboard({
             
             {/* View counter */}
             <div className="glass-panel p-6 rounded-2xl relative">
-              <span className="text-[11px] font-mono text-slate-500 font-bold tracking-wider block mb-1">
+              <span className="text-[11px] font-mono text-white/75 font-bold tracking-wider block mb-1">
                 LIFETIME PAGE VIEWS
               </span>
-              <h4 className="font-heading font-extrabold text-white text-3xl sm:text-4xl text-glow-purple">
+              <h4 className="font-heading font-extrabold text-white text-3xl sm:text-4xl text-glow-emerald">
                 {analytics.pageViews}
               </h4>
-              <div className="absolute top-4 right-4 w-12 h-12 bg-purple-500/5 rounded-full flex items-center justify-center">
-                <Eye className="w-5.5 h-5.5 text-purple-300" />
+              <div className="absolute top-4 right-4 w-12 h-12 bg-emerald-500/5 rounded-full flex items-center justify-center">
+                <Eye className="w-5.5 h-5.5 text-emerald-300" />
               </div>
             </div>
 
             {/* Total quote request submissions */}
             <div className="glass-panel p-6 rounded-2xl relative">
-              <span className="text-[11px] font-mono text-slate-500 font-bold tracking-wider block mb-1">
+              <span className="text-[11px] font-mono text-white/75 font-bold tracking-wider block mb-1">
                 INCOMING REQ PIPELINE
               </span>
-              <h4 className="font-heading font-extrabold text-white text-3xl sm:text-4xl text-glow-purple">
+              <h4 className="font-heading font-extrabold text-white text-3xl sm:text-4xl text-glow-emerald">
                 {analytics.totalRequests}
               </h4>
-              <div className="absolute top-4 right-4 w-12 h-12 bg-purple-500/5 rounded-full flex items-center justify-center">
-                <FileSpreadsheet className="w-5.5 h-5.5 text-purple-300" />
+              <div className="absolute top-4 right-4 w-12 h-12 bg-emerald-500/5 rounded-full flex items-center justify-center">
+                <FileSpreadsheet className="w-5.5 h-5.5 text-emerald-300" />
               </div>
             </div>
 
             {/* Completed Requests */}
             <div className="glass-panel p-6 rounded-2xl relative">
-              <span className="text-[11px] font-mono text-slate-500 font-bold tracking-wider block mb-1">
+              <span className="text-[11px] font-mono text-white/75 font-bold tracking-wider block mb-1">
                 CLOSED CLIENT DEALS
               </span>
-              <h4 className="font-heading font-extrabold text-white text-3xl sm:text-4xl text-glow-purple">
+              <h4 className="font-heading font-extrabold text-white text-3xl sm:text-4xl text-glow-emerald">
                 {analytics.completedRequests}
               </h4>
-              <div className="absolute top-4 right-4 w-12 h-12 bg-purple-500/5 rounded-full flex items-center justify-center">
-                <Check className="w-5.5 h-5.5 text-purple-300" />
+              <div className="absolute top-4 right-4 w-12 h-12 bg-emerald-500/5 rounded-full flex items-center justify-center">
+                <Check className="w-5.5 h-5.5 text-emerald-300" />
               </div>
             </div>
           </div>
 
           {/* Sub-view Navigation controls */}
-          <div className="flex border-b border-purple-500/10">
+          <div className="flex border-b border-emerald-500/10">
             <button
               onClick={() => setAdminView('requests')}
-              className={`px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${adminView === 'requests' ? 'border-purple-500 text-purple-400' : 'border-transparent text-slate-400 hover:text-white'}`}
+              className={`px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${adminView === 'requests' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-white/85 hover:text-white'}`}
             >
               Custom Quotes ({customRequests.length})
             </button>
             <button
               onClick={() => setAdminView('products')}
-              className={`px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${adminView === 'products' ? 'border-purple-500 text-purple-400' : 'border-transparent text-slate-400 hover:text-white'}`}
+              className={`px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${adminView === 'products' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-white/85 hover:text-white'}`}
             >
               Product Catalog ({products.length})
             </button>
             <button
               onClick={() => setAdminView('portfolio')}
-              className={`px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${adminView === 'portfolio' ? 'border-purple-500 text-purple-400' : 'border-transparent text-slate-400 hover:text-white'}`}
+              className={`px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${adminView === 'portfolio' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-white/85 hover:text-white'}`}
             >
               Pinterest Portfolio ({gallery.length})
             </button>
@@ -372,7 +372,7 @@ export default function AdminDashboard({
             {adminView === 'requests' && (
               <div className="space-y-6" id="requests-pipeline">
                 {customRequests.length === 0 ? (
-                  <div className="py-12 text-center text-slate-500">
+                  <div className="py-12 text-center text-white/75">
                     No active quote specifications in the live pipeline.
                   </div>
                 ) : (
@@ -380,10 +380,10 @@ export default function AdminDashboard({
                     <div key={req.id} className="glass-panel rounded-2xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                       <div className="space-y-2 flex-grow max-w-2xl">
                         <div className="flex items-center flex-wrap gap-2.5">
-                          <span className={`text-[10px] font-mono font-bold tracking-widest px-2.5 py-0.5 rounded uppercase border ${req.status === 'Completed' ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-400' : req.status === 'Printing' ? 'bg-amber-950/20 border-amber-500/30 text-amber-400' : req.status === 'Approved' ? 'bg-sky-950/20 border-sky-500/30 text-sky-400' : 'bg-purple-950/20 border-purple-500/30 text-purple-400'}`}>
+                          <span className={`text-[10px] font-mono font-bold tracking-widest px-2.5 py-0.5 rounded uppercase border ${req.status === 'Completed' ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-400' : req.status === 'Printing' ? 'bg-amber-950/20 border-amber-500/30 text-amber-400' : req.status === 'Approved' ? 'bg-sky-950/20 border-sky-500/30 text-sky-400' : 'bg-emerald-950/20 border-emerald-500/30 text-emerald-400'}`}>
                             {req.status}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500">{req.date}</span>
+                          <span className="text-[11px] font-mono text-white/75">{req.date}</span>
                           <span className="text-[11px] font-mono text-emerald-500 tracking-wide font-semibold">{req.budget}</span>
                         </div>
 
@@ -391,20 +391,20 @@ export default function AdminDashboard({
                           {req.name} ({req.phone})
                         </h4>
                         
-                        {req.email && <div className="text-xs font-mono text-slate-400">{req.email}</div>}
+                        {req.email && <div className="text-xs font-mono text-white/85">{req.email}</div>}
 
-                        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed p-3.5 rounded-xl bg-black border border-purple-500/10 italic">
+                        <p className="text-white/90 text-xs sm:text-sm leading-relaxed p-3.5 rounded-xl bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/10 italic">
                           "{req.describeDesign}"
                         </p>
 
-                        <div className="text-xs font-mono text-slate-500">
+                        <div className="text-xs font-mono text-white/75">
                           TARGET VOLUME QUANTITY: <strong className="text-white">{req.quantity} PIECES</strong>
                         </div>
 
                         {/* Reference upload visualization attachment */}
                         {req.referenceImage && (
-                          <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 bg-purple-950/20 border border-purple-500/15 rounded-lg">
-                            <span className="text-[11px] font-mono text-purple-300">ATTACHED DRAFT SPEC:</span>
+                          <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 bg-emerald-950/20 border border-emerald-500/15 rounded-lg">
+                            <span className="text-[11px] font-mono text-emerald-300">ATTACHED DRAFT SPEC:</span>
                             <a href={req.referenceImage} target="_blank" rel="noopener noreferrer" className="text-[11.5px] font-bold text-emerald-400 underline uppercase hover:text-emerald-300">
                               View Attachment Image
                             </a>
@@ -417,7 +417,7 @@ export default function AdminDashboard({
                         <select
                           value={req.status}
                           onChange={(e) => handleUpdateStatus(req.id, e.target.value as any)}
-                          className="px-3.5 py-2.5 bg-black border border-purple-500/15 focus:border-purple-500/90 rounded-xl text-xs font-mono font-bold uppercase text-purple-300"
+                          className="px-3.5 py-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/90 rounded-xl text-xs font-mono font-bold uppercase text-emerald-300"
                         >
                           <option value="Pending">Pending Review</option>
                           <option value="Approved">Approve Spec</option>
@@ -443,14 +443,14 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" id="products-publish-panel">
                 
                 {/* Product draft Form */}
-                <div className="lg:col-span-5 bg-zinc-950/20 border border-purple-500/10 p-6 rounded-2xl">
+                <div className="lg:col-span-5 bg-white/10 backdrop-blur-sm border border-emerald-500/10 p-6 rounded-2xl">
                   <h3 className="font-heading font-extrabold text-lg text-white mb-4 flex items-center gap-1.5 ">
-                    <Plus className="w-5 h-5 text-purple-400" /> Publish Stock Item
+                    <Plus className="w-5 h-5 text-emerald-400" /> Publish Stock Item
                   </h3>
 
                   <form onSubmit={handlePostProduct} className="space-y-4">
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Product Name
                       </label>
                       <input
@@ -459,19 +459,19 @@ export default function AdminDashboard({
                         value={prodName}
                         onChange={(e) => setProdName(e.target.value)}
                         placeholder="e.g., gold spot business card"
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                        <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                           Category
                         </label>
                         <select
                           value={prodCat}
                           onChange={(e) => setProdCat(e.target.value)}
-                          className="w-full p-2 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs uppercase font-bold text-purple-300"
+                          className="w-full p-2 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs uppercase font-bold text-emerald-300"
                         >
                           <option value="Wedding Cards">Wedding Cards</option>
                           <option value="Birthday Cards">Birthday Cards</option>
@@ -483,20 +483,20 @@ export default function AdminDashboard({
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                        <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                           Base MOQ Min
                         </label>
                         <input
                           type="number"
                           value={prodMin}
                           onChange={(e) => setProdMin(Number(e.target.value))}
-                          className="w-full p-2 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100"
+                          className="w-full p-2 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Est. Price Scale
                       </label>
                       <input
@@ -505,48 +505,48 @@ export default function AdminDashboard({
                         value={prodPrice}
                         onChange={(e) => setProdPrice(e.target.value)}
                         placeholder="e.g., ₹5 - ₹15 per piece"
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Stock Paper Descriptor
                       </label>
                       <input
                         type="text"
                         value={prodPaper}
                         onChange={(e) => setProdPaper(e.target.value)}
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Highlight Features (Comma separated)
                       </label>
                       <input
                         type="text"
                         value={prodFeats}
                         onChange={(e) => setProdFeats(e.target.value)}
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Product Photo URL (Unsplash)
                       </label>
                       <input
                         type="text"
                         value={prodImg}
                         onChange={(e) => setProdImg(e.target.value)}
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100 font-mono"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Product Description
                       </label>
                       <textarea
@@ -555,14 +555,14 @@ export default function AdminDashboard({
                         onChange={(e) => setProdDesc(e.target.value)}
                         placeholder="Outline sheet size, layout detail constraints..."
                         rows={3}
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100 focus:outline-none"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white focus:outline-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isPublishing}
-                      className="w-full py-3 bg-purple-600 rounded-xl text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-purple-500 disabled:opacity-50"
+                      className="w-full py-3 bg-red-600 rounded-xl text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-emerald-500 disabled:opacity-50"
                     >
                       {isPublishing ? "Publishing to db..." : "Publish Product imprints"}
                     </button>
@@ -570,18 +570,18 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Existing products listing column */}
-                <div className="lg:col-span-7 bg-zinc-950/20 border border-purple-500/10 p-6 rounded-2xl max-h-[700px] overflow-y-auto space-y-4">
+                <div className="lg:col-span-7 bg-white/10 backdrop-blur-sm border border-emerald-500/10 p-6 rounded-2xl max-h-[700px] overflow-y-auto space-y-4">
                   <h3 className="font-heading font-extrabold text-lg text-white mb-2 flex items-center gap-1.5">
-                    <Layers className="w-5 h-5 text-purple-400" /> Active Product Records ({products.length})
+                    <Layers className="w-5 h-5 text-emerald-400" /> Active Product Records ({products.length})
                   </h3>
 
                   {products.map((p) => (
-                    <div key={p.id} className="p-3.5 bg-black/60 rounded-xl flex items-center justify-between border border-purple-500/5 hover:border-purple-500/15 transition gap-4">
+                    <div key={p.id} className="p-3.5 bg-white/18 backdrop-blur-md rounded-xl flex items-center justify-between border border-emerald-500/5 hover:border-emerald-500/15 transition gap-4">
                       <div className="flex items-center gap-3.5 min-w-0">
                         <img src={p.image} alt={p.name} referrerPolicy="no-referrer" className="w-12 h-12 rounded object-cover shrink-0" />
                         <div className="text-left min-w-0">
                           <h5 className="text-xs sm:text-sm font-extrabold text-white truncate max-w-[250px]">{p.name}</h5>
-                          <span className="text-[9.5px] font-mono text-purple-400 block uppercase font-bold tracking-widest">{p.category}</span>
+                          <span className="text-[9.5px] font-mono text-emerald-400 block uppercase font-bold tracking-widest">{p.category}</span>
                         </div>
                       </div>
 
@@ -603,14 +603,14 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" id="portfolio-publish-panel">
                 
                 {/* Publish portfolio image Form draft */}
-                <div className="lg:col-span-5 bg-zinc-950/20 border border-purple-500/10 p-6 rounded-2xl">
+                <div className="lg:col-span-5 bg-white/10 backdrop-blur-sm border border-emerald-500/10 p-6 rounded-2xl">
                   <h3 className="font-heading font-extrabold text-lg text-white mb-4 flex items-center gap-1.5">
-                    <Plus className="w-5 h-5 text-purple-400" /> Add Portfolio Sample
+                    <Plus className="w-5 h-5 text-emerald-400" /> Add Portfolio Sample
                   </h3>
 
                   <form onSubmit={handlePostGallery} className="space-y-4">
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Sample Title
                       </label>
                       <input
@@ -619,18 +619,18 @@ export default function AdminDashboard({
                         value={galTitle}
                         onChange={(e) => setGalTitle(e.target.value)}
                         placeholder="e.g., Gold Foil RSVP setup"
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100 focus:outline-none"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Album Category
                       </label>
                       <select
                         value={galCat}
                         onChange={(e) => setGalCat(e.target.value)}
-                        className="w-full p-2 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs uppercase font-bold text-purple-300"
+                        className="w-full p-2 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs uppercase font-bold text-emerald-300"
                       >
                         <option value="Wedding Cards">Wedding Cards</option>
                         <option value="Business Cards">Business Cards</option>
@@ -640,7 +640,7 @@ export default function AdminDashboard({
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Photo Image URL (Unsplash link)
                       </label>
                       <input
@@ -648,12 +648,12 @@ export default function AdminDashboard({
                         required
                         value={galImg}
                         onChange={(e) => setGalImg(e.target.value)}
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100 font-mono"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-1">
+                      <label className="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
                         Short Crafting Description
                       </label>
                       <textarea
@@ -662,14 +662,14 @@ export default function AdminDashboard({
                         onChange={(e) => setGalDesc(e.target.value)}
                         placeholder="e.g., Double thick 600 GSM coordinate boards..."
                         rows={3}
-                        className="w-full p-2.5 bg-black border border-purple-500/15 focus:border-purple-500/85 rounded-xl text-xs text-slate-100 focus:outline-none"
+                        className="w-full p-2.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/85 rounded-xl text-xs text-white focus:outline-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isPublishing}
-                      className="w-full py-3 bg-purple-600 rounded-xl text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-purple-500 disabled:opacity-50"
+                      className="w-full py-3 bg-red-600 rounded-xl text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-emerald-500 disabled:opacity-50"
                     >
                       {isPublishing ? "Adding is draft..." : "Publish portfolio item"}
                     </button>
@@ -677,18 +677,18 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Listing of Existing Gallery samples */}
-                <div className="lg:col-span-7 bg-zinc-950/20 border border-purple-500/10 p-6 rounded-2xl max-h-[700px] overflow-y-auto space-y-4">
+                <div className="lg:col-span-7 bg-white/10 backdrop-blur-sm border border-emerald-500/10 p-6 rounded-2xl max-h-[700px] overflow-y-auto space-y-4">
                   <h3 className="font-heading font-extrabold text-lg text-white mb-2 flex items-center gap-1.5">
-                    <FolderHeart className="w-5 h-5 text-purple-400" /> Active Pinterest Records ({gallery.length})
+                    <FolderHeart className="w-5 h-5 text-emerald-400" /> Active Pinterest Records ({gallery.length})
                   </h3>
 
                   {gallery.map((g) => (
-                    <div key={g.id} className="p-3 bg-black/60 rounded-xl flex items-center justify-between border border-purple-500/5 hover:border-purple-500/15 transition gap-4">
+                    <div key={g.id} className="p-3 bg-white/18 backdrop-blur-md rounded-xl flex items-center justify-between border border-emerald-500/5 hover:border-emerald-500/15 transition gap-4">
                       <div className="flex items-center gap-3.5 min-w-0">
                         <img src={g.imageUrl} alt={g.title} referrerPolicy="no-referrer" className="w-12 h-12 rounded object-cover shrink-0" />
                         <div className="text-left min-w-0">
                           <h5 className="text-xs sm:text-sm font-extrabold text-white truncate max-w-[250px]">{g.title}</h5>
-                          <span className="text-[9.5px] font-mono text-slate-500 block uppercase tracking-widest">{g.category} • {g.likes} Likes</span>
+                          <span className="text-[9.5px] font-mono text-white/75 block uppercase tracking-widest">{g.category} • {g.likes} Likes</span>
                         </div>
                       </div>
                     </div>

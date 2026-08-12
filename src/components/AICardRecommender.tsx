@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, Paperclip, Coins, Wrench, Calendar, Copy, ChevronRight, Check, Heart, Lightbulb, UserCheck, HelpCircle } from 'lucide-react';
 
@@ -28,7 +28,7 @@ const COLOR_THEMES = [
   { id: 'burgundy-gold', label: 'Burgundy & 24k Gold Foil', hex: 'bg-gradient-to-r from-red-950 via-amber-600 to-amber-950' },
   { id: 'black-silver', label: 'Imperial Black & Matte Silver', hex: 'bg-gradient-to-r from-zinc-950 via-slate-600 to-slate-900' },
   { id: 'emerald-copper', label: 'Emerald Green & Rich Copper', hex: 'bg-gradient-to-r from-emerald-950 via-amber-700 to-emerald-900' },
-  { id: 'royal-purple', label: 'Velvet Purple & Metallic Pearl', hex: 'bg-gradient-to-r from-purple-950 via-fuchsia-600 to-violet-950' },
+  { id: 'royal-purple', label: 'Velvet Purple & Metallic Pearl', hex: 'bg-gradient-to-r from-emerald-950 via-fuchsia-600 to-violet-950' },
   { id: 'classic-ivory', label: 'Elegant Ivory & Pearl Shimmer', hex: 'bg-gradient-to-r from-slate-100 via-yellow-200 to-slate-300' },
 ];
 
@@ -45,7 +45,7 @@ export default function AICardRecommender({ onUseAISpec }: AICardRecommenderProp
   const [submittedRequest, setSubmittedRequest] = useState(false);
 
   const loadingPhrases = [
-    "Consulting Bhairavnath premium stock catalog...",
+    "Consulting Kelemat premium stock catalog...",
     "Analyzing paper weights & cotton grains...",
     "Simulating laser alignment and gold foil presses...",
     "Formulating optimal pricing arrays & curating matching envelopes...",
@@ -93,7 +93,7 @@ export default function AICardRecommender({ onUseAISpec }: AICardRecommenderProp
 
   const handleCopySpec = () => {
     if (!result) return;
-    const text = `Bhairavnath Digital AI Specification Draft:
+    const text = `Kelemat Printing Press AI Specification Draft:
 Theme: ${result.aestheticConcept}
 Paper: ${result.paperType}
 Finishes: ${result.printFinishes.join(', ')}
@@ -117,26 +117,26 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
     <div className="w-full max-w-5xl mx-auto px-6 py-12" id="ai-recommender-panel">
       {/* Mini Title Section */}
       <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-950/40 border border-purple-500/20 text-purple-400 rounded-full text-xs font-mono mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-purple-400 rotate-12" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 rounded-full text-xs font-mono mb-4">
+          <Sparkles className="w-3.5 h-3.5 text-emerald-400 rotate-12" />
           <span>NEURAL PRINT CONSULTANT</span>
         </div>
         <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-3">
           AI-Powered Card Recommender
         </h2>
-        <p className="max-w-2xl mx-auto text-slate-400 text-sm sm:text-base">
+        <p className="max-w-2xl mx-auto text-white/85 text-sm sm:text-base">
           Our advanced generative AI aligns traditional craftsmanship with standard weights, textures, and bespoke foils to present your ideal design spec instantly.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Input Configuration Column */}
-        <div className="lg:col-span-5 bg-zinc-950/40 border border-purple-500/10 p-6 sm:p-8 rounded-2xl backdrop-blur-md relative" id="ai-inputs">
-          <div className="absolute -top-3 -right-3 w-16 h-16 bg-purple-600/5 blur-xl pointer-events-none" />
+        <div className="lg:col-span-5 bg-white/12 backdrop-blur-md border border-emerald-500/10 p-6 sm:p-8 rounded-2xl backdrop-blur-md relative" id="ai-inputs">
+          <div className="absolute -top-3 -right-3 w-16 h-16 bg-red-600/5 blur-xl pointer-events-none" />
 
           {/* 1. Occasion Selector */}
           <div className="mb-6">
-            <label className="block text-xs font-mono uppercase tracking-wider text-purple-400 font-bold mb-3 flex items-center gap-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-3 flex items-center gap-2">
               <Calendar className="w-3.5 h-3.5" /> 1. Select Occasion
             </label>
             <div className="flex flex-col gap-2">
@@ -145,10 +145,10 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                   key={occ.id}
                   type="button"
                   onClick={() => setOccasion(occ.label)}
-                  className={`w-full p-3.5 rounded-xl text-left border transition-all flex flex-col ${occasion === occ.label ? 'bg-purple-950/30 border-purple-500/60 text-white' : 'bg-transparent border-purple-500/10 text-slate-400 hover:border-purple-500/30 hover:bg-white/5'}`}
+                  className={`w-full p-3.5 rounded-xl text-left border transition-all flex flex-col ${occasion === occ.label ? 'bg-emerald-950/30 border-emerald-500/60 text-white' : 'bg-transparent border-emerald-500/10 text-white/85 hover:border-emerald-500/30 hover:bg-white/20'}`}
                 >
                   <span className="font-heading font-medium text-xs sm:text-sm text-white">{occ.label}</span>
-                  <span className="text-[11px] text-slate-500 tracking-wide font-light">{occ.desc}</span>
+                  <span className="text-[11px] text-white/75 tracking-wide font-light">{occ.desc}</span>
                 </button>
               ))}
             </div>
@@ -156,7 +156,7 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
 
           {/* 2. Color Themes */}
           <div className="mb-6">
-            <label className="block text-xs font-mono uppercase tracking-wider text-purple-400 font-bold mb-3 flex items-center gap-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-3 flex items-center gap-2">
               <Wrench className="w-3.5 h-3.5" /> 2. Preferred Theme / Palette
             </label>
             <div className="flex flex-col gap-2">
@@ -165,7 +165,7 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                   key={theme.id}
                   type="button"
                   onClick={() => setColorTheme(theme.label)}
-                  className={`w-full p-3 rounded-xl border transition-all flex items-center gap-3.5 ${colorTheme === theme.label ? 'border-purple-500/60 bg-purple-950/20 text-white' : 'border-purple-500/10 bg-transparent text-slate-400 hover:border-purple-500/20'}`}
+                  className={`w-full p-3 rounded-xl border transition-all flex items-center gap-3.5 ${colorTheme === theme.label ? 'border-emerald-500/60 bg-emerald-950/20 text-white' : 'border-emerald-500/10 bg-transparent text-white/85 hover:border-emerald-500/20'}`}
                 >
                   <div className={`w-4 h-4 rounded-full ${theme.hex} border border-white/20`} />
                   <span className="font-sans text-xs font-medium text-left">{theme.label}</span>
@@ -176,7 +176,7 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
 
           {/* 3. Materials / Custom Details */}
           <div className="mb-6">
-            <label className="block text-xs font-mono uppercase tracking-wider text-purple-400 font-bold mb-2 flex items-center gap-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-2 flex items-center gap-2">
               <Lightbulb className="w-3.5 h-3.5" /> 3. Motifs / Inner Desires (Optional)
             </label>
             <textarea
@@ -184,13 +184,13 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
               onChange={(e) => setPapersDescription(e.target.value)}
               placeholder="e.g., Traditional Ganesha motif, velvet soft ribbon fold, extremely thick heavy ivory card, royal scent..."
               rows={3}
-              className="w-full p-3.5 rounded-xl bg-black border border-purple-500/15 focus:border-purple-500/80 focus:ring-1 focus:ring-purple-500 focus:outline-none text-xs sm:text-sm text-slate-200 transition-colors placeholder:text-slate-650"
+              className="w-full p-3.5 rounded-xl bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/80 focus:ring-1 focus:ring-emerald-500 focus:outline-none text-xs sm:text-sm text-white/95 transition-colors placeholder:text-slate-650"
             />
           </div>
 
           {/* 4. Budget Select */}
           <div className="mb-8">
-            <label className="block text-xs font-mono uppercase tracking-wider text-purple-400 font-bold mb-3 flex items-center gap-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-3 flex items-center gap-2">
               <Coins className="w-3.5 h-3.5" /> 4. Budget Preference
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -199,7 +199,7 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                   key={tier}
                   type="button"
                   onClick={() => setBudgetTier(tier)}
-                  className={`py-2 rounded-xl text-xs font-semibold border tracking-wide transition-all ${budgetTier === tier ? 'bg-purple-600 border-purple-500 text-white shadow-lg shadow-purple-500/15' : 'bg-transparent border-purple-500/15 text-slate-400 hover:border-purple-500/30'}`}
+                  className={`py-2 rounded-xl text-xs font-semibold border tracking-wide transition-all ${budgetTier === tier ? 'bg-red-600 border-emerald-500 text-white shadow-lg shadow-emerald-500/15' : 'bg-transparent border-emerald-500/15 text-white/85 hover:border-emerald-500/30'}`}
                 >
                   {tier}
                 </button>
@@ -211,7 +211,7 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
           <button
             onClick={handleRecommend}
             disabled={loading}
-            className="w-full py-4 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl font-heading text-sm font-bold tracking-wide text-white flex items-center justify-center gap-2.5 shadow-lg hover:scale-[1.01] active:translate-y-0.5 transition-all disabled:opacity-50 disabled:pointer-events-none"
+            className="w-full py-4 bg-gradient-to-r from-red-600 via-fuchsia-600 to-emerald-600 hover:from-emerald-500 hover:to-indigo-500 rounded-xl font-heading text-sm font-bold tracking-wide text-white flex items-center justify-center gap-2.5 shadow-lg hover:scale-[1.01] active:translate-y-0.5 transition-all disabled:opacity-50 disabled:pointer-events-none"
           >
             <Sparkles className="w-4.5 h-4.5 animate-bounce" />
             <span>Consult Neural Designer</span>
@@ -228,24 +228,24 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
-                className="w-full min-h-[500px] border border-purple-500/20 bg-black/40 rounded-2xl p-8 flex flex-col items-center justify-center text-center relative"
+                className="w-full min-h-[500px] border border-emerald-500/20 bg-white/12 backdrop-blur-sm rounded-2xl p-8 flex flex-col items-center justify-center text-center relative"
               >
                 <div className="w-16 h-16 relative mb-6">
                   {/* Outer spinning borders */}
-                  <div className="absolute inset-0 border-2 border-purple-500/30 rounded-full animate-pulse" />
-                  <div className="absolute inset-2 border-t-2 border-purple-500 rounded-full animate-spin" />
-                  <Sparkles className="absolute inset-0 m-auto w-5 h-5 text-purple-400 animate-pulse" />
+                  <div className="absolute inset-0 border-2 border-emerald-500/30 rounded-full animate-pulse" />
+                  <div className="absolute inset-2 border-t-2 border-emerald-500 rounded-full animate-spin" />
+                  <Sparkles className="absolute inset-0 m-auto w-5 h-5 text-emerald-400 animate-pulse" />
                 </div>
                 
                 <h4 className="font-heading font-semibold text-lg text-white mb-2 animate-pulse">
                   Drafting Masterpiece Specification
                 </h4>
-                <p className="text-purple-400 font-mono text-xs max-w-sm tracking-wide h-6 mt-1">
+                <p className="text-emerald-400 font-mono text-xs max-w-sm tracking-wide h-6 mt-1">
                   {loadingPhrases[loadingStep]}
                 </p>
 
                 {/* Simulated blueprint schematic grid on background */}
-                <div className="absolute inset-10 border border-purple-500/5 bg-[linear-gradient(rgba(168,85,247,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(168,85,247,0.01)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none -z-10" />
+                <div className="absolute inset-10 border border-emerald-500/5 bg-[linear-gradient(rgba(168,85,247,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(168,85,247,0.01)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none -z-10" />
               </motion.div>
             )}
 
@@ -255,15 +255,15 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                 key="empty"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="w-full min-h-[500px] border border-purple-500/10 bg-zinc-950/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center relative"
+                className="w-full min-h-[500px] border border-emerald-500/10 bg-white/10 backdrop-blur-sm rounded-2xl p-8 flex flex-col items-center justify-center text-center relative"
               >
-                <div className="w-16 h-16 rounded-full bg-purple-950/30 border border-purple-500/15 flex items-center justify-center mb-6">
-                  <Sparkles className="w-7 h-7 text-purple-400 animate-pulse" />
+                <div className="w-16 h-16 rounded-full bg-emerald-950/30 border border-emerald-500/15 flex items-center justify-center mb-6">
+                  <Sparkles className="w-7 h-7 text-emerald-400 animate-pulse" />
                 </div>
                 <h4 className="font-heading font-bold text-xl text-white mb-2">
                   No Active Consult Draft
                 </h4>
-                <p className="max-w-md mx-auto text-slate-500 text-sm leading-relaxed">
+                <p className="max-w-md mx-auto text-white/75 text-sm leading-relaxed">
                   Toggle your occasion type, choose your luxury color theme, and click "Consult Neural Designer" to watch the AI build an elite materials list.
                 </p>
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(168,85,247,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(168,85,247,0.015)_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
@@ -277,15 +277,15 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="w-full min-h-[500px] border-[1.5px] border-purple-500/42 bg-zinc-950/70 rounded-2xl p-6 sm:p-8 box-glow-purple relative flex flex-col justify-between"
+                className="w-full min-h-[500px] border-[1.5px] border-white/35 bg-white/12 backdrop-blur-lg rounded-2xl p-6 sm:p-8 box-glow-emerald relative flex flex-col justify-between"
               >
-                <div className="absolute top-0 right-0 w-44 h-44 bg-purple-600/5 blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-44 h-44 bg-red-600/5 blur-3xl pointer-events-none" />
                 
                 {/* Custom Tech Grid Ribbon */}
-                <div className="flex items-center justify-between border-b border-purple-500/15 pb-5 mb-6">
+                <div className="flex items-center justify-between border-b border-emerald-500/15 pb-5 mb-6">
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-mono text-purple-400 font-bold uppercase tracking-widest">
-                      BHAIRAVNATH DIGITAL DESIGN SPEC
+                    <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-widest">
+                      KELEMAT PRINTING PRESS DESIGN SPEC
                     </span>
                     <h3 className="font-heading font-extrabold text-2xl text-white mt-1">
                       {result.aestheticConcept}
@@ -294,7 +294,7 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                   <div className="flex items-center gap-1">
                     <button
                       onClick={handleCopySpec}
-                      className="p-2.5 rounded-lg border border-purple-500/15 text-slate-400 hover:text-purple-400 hover:bg-purple-950/40 hover:border-purple-500/30 transition-all"
+                      className="p-2.5 rounded-lg border border-emerald-500/15 text-white/85 hover:text-emerald-400 hover:bg-emerald-950/40 hover:border-emerald-500/30 transition-all"
                       title="Copy spec details"
                     >
                       {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -305,31 +305,31 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                 <div className="space-y-5 flex-grow">
                   {/* Paper Type Spec */}
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-purple-900/30 border border-purple-500/20 flex items-center justify-center shrink-0">
-                      <Paperclip className="w-4.5 h-4.5 text-purple-400" />
+                    <div className="w-10 h-10 rounded-xl bg-emerald-900/30 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                      <Paperclip className="w-4.5 h-4.5 text-emerald-400" />
                     </div>
                     <div>
-                      <h5 className="text-[11.5px] font-mono text-purple-300 font-bold uppercase tracking-wider">
+                      <h5 className="text-[11.5px] font-mono text-emerald-300 font-bold uppercase tracking-wider">
                         Luxury Stock Media
                       </h5>
-                      <p className="text-sm font-semibold text-slate-100 mt-0.5">{result.paperType}</p>
+                      <p className="text-sm font-semibold text-white mt-0.5">{result.paperType}</p>
                     </div>
                   </div>
 
                   {/* Print Finishes Spec */}
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-purple-900/30 border border-purple-500/20 flex items-center justify-center shrink-0">
-                      <Wrench className="w-4.5 h-4.5 text-purple-400" />
+                    <div className="w-10 h-10 rounded-xl bg-emerald-900/30 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                      <Wrench className="w-4.5 h-4.5 text-emerald-400" />
                     </div>
                     <div>
-                      <h5 className="text-[11.5px] font-mono text-purple-300 font-bold uppercase tracking-wider">
+                      <h5 className="text-[11.5px] font-mono text-emerald-300 font-bold uppercase tracking-wider">
                         Artisan Print Finishes
                       </h5>
                       <div className="flex flex-wrap gap-1.5 mt-1">
                         {result.printFinishes.map((f, idx) => (
                           <span
                             key={idx}
-                            className="text-xs px-2.5 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-200"
+                            className="text-xs px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-200"
                           >
                             {f}
                           </span>
@@ -339,23 +339,23 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                   </div>
 
                   {/* Expert Rationale Editorial */}
-                  <div className="p-4 rounded-xl bg-purple-500/5 border border-purple-500/10 flex gap-3">
-                    <Lightbulb className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
-                    <p className="text-xs sm:text-sm text-slate-300 italic leading-relaxed">
+                  <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10 flex gap-3">
+                    <Lightbulb className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm text-white/90 italic leading-relaxed">
                       "{result.expertRationale}"
                     </p>
                   </div>
 
                   {/* Pricing / Timelines */}
-                  <div className="grid grid-cols-2 gap-4 border-t border-b border-purple-500/10 py-4 my-2">
+                  <div className="grid grid-cols-2 gap-4 border-t border-b border-emerald-500/10 py-4 my-2">
                     <div>
-                      <span className="text-[10px] font-mono tracking-widest uppercase text-slate-500 block">
+                      <span className="text-[10px] font-mono tracking-widest uppercase text-white/75 block">
                         Estimated Target Cost
                       </span>
                       <strong className="text-sm sm:text-base text-white font-heading font-bold">{result.estimatedCost}</strong>
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono tracking-widest uppercase text-slate-500 block">
+                      <span className="text-[10px] font-mono tracking-widest uppercase text-white/75 block">
                         Bespoke Turnaround
                       </span>
                       <strong className="text-sm sm:text-base text-white font-heading font-semibold">{result.productionTurnaround}</strong>
@@ -364,13 +364,13 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
 
                   {/* Complementary items */}
                   <div>
-                    <h5 className="text-[11px] font-mono text-purple-300 font-bold uppercase tracking-wider mb-2">
+                    <h5 className="text-[11px] font-mono text-emerald-300 font-bold uppercase tracking-wider mb-2">
                       Suggested Ensemble Additions
                     </h5>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-400">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-white/85">
                       {result.complementaryPieces.map((p, idx) => (
                         <li key={idx} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-purple-500" />
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
                           <span>{p}</span>
                         </li>
                       ))}
@@ -379,9 +379,9 @@ Accessory pieces: ${result.complementaryPieces.join(', ')}`;
                 </div>
 
                 {/* Bottom CTA to transfer spec to form */}
-                <div className="mt-8 pt-5 border-t border-purple-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="mt-8 pt-5 border-t border-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="text-left">
-                    <span className="text-[10px] font-mono text-slate-500 tracking-wider block">
+                    <span className="text-[10px] font-mono text-white/75 tracking-wider block">
                       SPECS GENERATED SECURELY VIA
                     </span>
                     <span className="text-xs font-semibold text-emerald-400 font-mono">

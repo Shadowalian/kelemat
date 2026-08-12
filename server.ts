@@ -1,18 +1,30 @@
-import express from 'express';
+﻿import express from 'express';
 import path from 'path';
 import fs from 'fs';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
-import { ServerData, CustomRequest, Product, GalleryItem } from './src/types';
-import { generateGallerySeed } from './src/data/galleryGenerator';
+import { ServerData, CustomRequest, Product, GalleryItem } from './src/types.js';
+import { generateGallerySeed } from './src/data/galleryGenerator.js';
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const IS_PROD = IS_VERCEL || process.env.NODE_ENV === 'production';
 
 app.use(express.json({ limit: '50mb' }));
 
-// Initial database seed
-const DB_PATH = path.join(process.cwd(), 'db.json');
+function resolveDbPath(): string {
+  if (IS_VERCEL) {
+    const tmpPath = path.join('/tmp', 'kelemat-db.json');
+    const sourcePath = path.join(process.cwd(), 'db.json');
+    if (!fs.existsSync(tmpPath) && fs.existsSync(sourcePath)) {
+      fs.copyFileSync(sourcePath, tmpPath);
+    }
+    return tmpPath;
+  }
+  return path.join(process.cwd(), 'db.json');
+}
+
+let DB_PATH = resolveDbPath();
 
 const INITIAL_DATA: ServerData = {
   products: [
@@ -21,7 +33,7 @@ const INITIAL_DATA: ServerData = {
       name: "Dharmanandan Royal Wedding Box",
       category: "Wedding Cards",
       description: "Premium velvet-coated heavy board wedding invite box with gold-embossed deity insignia, pull-out card drawers tray, and gold foil accents. Perfect for high-status weddings.",
-      priceRange: "₹250 - ₹1,200 per piece",
+      priceRange: "â‚¹250 - â‚¹1,200 per piece",
       rating: 4.9,
       image: "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=800&q=80",
       features: ["3.5mm Heavy Rigid Board", "Gold Hot-Foil Stamping", "Velvet & Suede Coating", "Detachable Sweet Drawer"],
@@ -33,7 +45,7 @@ const INITIAL_DATA: ServerData = {
       name: "Vakratunda Golden Foil Invitation",
       category: "Wedding Cards",
       description: "Elegant slide-in wedding folder with laser-cut Ganesha detail and rich purple laser-ink print on premium heavy imported scroll paper.",
-      priceRange: "₹80 - ₹250 per piece",
+      priceRange: "â‚¹80 - â‚¹250 per piece",
       rating: 4.8,
       image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80",
       features: ["Intricate Laser Cutting", "Gold Laser Foil Ink", "Scented Cardboard Sheet", "Custom Font Calligraphy"],
@@ -45,7 +57,7 @@ const INITIAL_DATA: ServerData = {
       name: "Imperial Charcoal Spot-UV Business Cards",
       category: "Business Cards",
       description: "Sleek, futuristic double-sided carbon cards with premium soft-touch matte finish and raised glossy spot UV lacquer over key elements.",
-      priceRange: "₹3 - ₹12 per piece",
+      priceRange: "â‚¹3 - â‚¹12 per piece",
       rating: 4.9,
       image: "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=800&q=80",
       features: ["Matte Soft-Touch Velvet Feel", "Raised Gloss Spot UV", "Seamless 3D Corner Curving", "Dual Side Offset Color Sync"],
@@ -57,7 +69,7 @@ const INITIAL_DATA: ServerData = {
       name: "Futuristic Holographic Poster Press",
       category: "Posters",
       description: "Extravagant high-definition promotional posters with customized shifting holographic color film. Ideal for concerts, festivals, or product launches.",
-      priceRange: "₹40 - ₹150 per poster",
+      priceRange: "â‚¹40 - â‚¹150 per poster",
       rating: 4.7,
       image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80",
       features: ["Full Rainbow Holographic Film Overlay", "Waterproof UV Shield Coating", "Stunning Ultra HD Sharpness", "Teasel Resistant Framing"],
@@ -69,7 +81,7 @@ const INITIAL_DATA: ServerData = {
       name: "Royal Matte-Finish Gift Boxes & Packaging",
       category: "Packaging",
       description: "Handcrafted rigid cardboard packaging boxes with custom shape-retention foam or velvet linings. Made fit for boutique brands and sweet presentations.",
-      priceRange: "₹120 - ₹600 per box",
+      priceRange: "â‚¹120 - â‚¹600 per box",
       rating: 5.0,
       image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=800&q=80",
       features: ["Magnetic Lid Closure", "Recyclable eco-board Core", "Tailor-made Partition Grid", "High Dynamic Weight Load"],
@@ -81,7 +93,7 @@ const INITIAL_DATA: ServerData = {
       name: "Carbonless Triplicate Invoice & Bill Books",
       category: "Bill Books",
       description: "Flawless triplicate carbonless invoice sheets, numbered sequentially with strong reinforced binding strip and convenient card dividers.",
-      priceRange: "₹90 - ₹180 per book",
+      priceRange: "â‚¹90 - â‚¹180 per book",
       rating: 4.6,
       image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80",
       features: ["Duplicate/Triplicate Color Coding", "Precise Perforated Border", "Sequenced Red Ink Numbering", "Anti-Ink Smudge Formulation"],
@@ -147,7 +159,7 @@ const INITIAL_DATA: ServerData = {
       email: "ramesh@gmail.com",
       describeDesign: "Require 300 luxury velvet sweet boxes for an elite wedding. Shimmering purple box color with silver lining. Needs to look extremely rich.",
       quantity: 300,
-      budget: "₹250 - ₹500 per piece",
+      budget: "â‚¹250 - â‚¹500 per piece",
       status: 'Pending',
       date: "2026-06-15"
     }
@@ -216,7 +228,7 @@ const INITIAL_DATA: ServerData = {
       name: "Ananya Deshpande",
       company: "Event Horizons Wedding Planners",
       rating: 5,
-      comment: "Bhairavnath Digital delivered 500 gold-embossed velvet invitation boxes within just 8 days! The quality of the paper and gold foil alignment was absolutely premier. Their work made our client's event exceptionally memorable.",
+      comment: "Kelemat Printing Press delivered 500 gold-embossed velvet invitation boxes within just 8 days! The quality of the paper and gold foil alignment was absolutely premier. Their work made our client's event exceptionally memorable.",
       avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80"
     },
     {
@@ -224,7 +236,7 @@ const INITIAL_DATA: ServerData = {
       name: "Vikram R. Joshi",
       company: "Pragati Food Products",
       rating: 5,
-      comment: "We migrated our complete packaging box printing to Bhairavnath Digital last year. Their Heidelberg line has given us flawless color consistency across thousands of product boxes. Highly professional and cost-effective.",
+      comment: "We migrated our complete packaging box printing to Kelemat Printing Press last year. Their Heidelberg line has given us flawless color consistency across thousands of product boxes. Highly professional and cost-effective.",
       avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80"
     }
   ],
@@ -300,15 +312,36 @@ function saveDB(data: ServerData) {
   }
 }
 
-// Ensure database seeded
-getDB();
+// Ensure database seeded on first request (not at cold-start module load)
+
+// In-memory analytics bump — avoids rewriting db.json on every page load (which caused Vite reload loops)
+let pendingPageViews = 0;
+let analyticsFlushTimer: ReturnType<typeof setTimeout> | null = null;
+
+function scheduleAnalyticsFlush() {
+  if (analyticsFlushTimer) return;
+  analyticsFlushTimer = setTimeout(() => {
+    analyticsFlushTimer = null;
+    if (pendingPageViews === 0) return;
+    const db = getDB();
+    db.analytics.pageViews += pendingPageViews;
+    pendingPageViews = 0;
+    saveDB(db);
+  }, 30000);
+}
 
 // API ROUTES
 app.get('/api/data', (req, res) => {
   const db = getDB();
-  db.analytics.pageViews += 1;
-  saveDB(db);
-  res.json(db);
+  pendingPageViews += 1;
+  scheduleAnalyticsFlush();
+  res.json({
+    ...db,
+    analytics: {
+      ...db.analytics,
+      pageViews: db.analytics.pageViews + pendingPageViews,
+    },
+  });
 });
 
 // Admin Login
@@ -463,7 +496,7 @@ app.post('/api/ai/recommend', async (req, res) => {
 
   if (ai) {
     try {
-      const prompt = `You are the lead luxury design consultant at 'Bhairavnath Digital', an ultra-premium physical printing press based in India.
+      const prompt = `You are the lead luxury design consultant at 'Kelemat Printing Press', an ultra-premium physical printing press based in India.
 User is asking for an AI recommendation for their printing material.
 Details:
 - Occasion/Event: ${occasion}
@@ -477,7 +510,7 @@ In your response, include:
 2. "paperType": Specific physical paper suggestion (e.g. "350 GSM Textured Ivory Board with Scented Finish")
 3. "printFinishes": List of recommended premium finishes (e.g. ["24K Gold Hot-Foil Stamp", "Custom Blind Debossing", "Velvet Coating"])
 4. "expertRationale": 2-3 sentences explaining why this combination is perfect, speaking in an extremely exclusive Swiss/Indian design authority tone.
-5. "estimatedCost": Relative cost assessment (e.g., "₹180 - ₹350 per invite")
+5. "estimatedCost": Relative cost assessment (e.g., "â‚¹180 - â‚¹350 per invite")
 6. "productionTurnaround": Specific time to craft and print (e.g., "7 to 10 Days")
 7. "complementaryPieces": List of matching accessories suggested to buy (e.g., ["Embossed Envelope with Gold Monogram Liner", "Thank You Note Cards", "Welcome Signage Board"])
 
@@ -527,7 +560,7 @@ Always return strictly valid JSON corresponding precisely to these properties. D
   let paperType = "350 GSM Linen-Textured Pure Cotton Board";
   let printFinishes = ["Gold Foil Matte Pressed Die", "Satin UV Coat Layer", "Hand-crafted Border Ribbon Edge"];
   let expertRationale = `To honor the grandeur of your ${occasion} celebration, we pairing a majestic ${colorTheme || 'burgundy and copper'} pigment with micro-engraved metallic foil. The deep tactile grain of Italian cotton cards offers a regal sensation.`;
-  let estimatedCost = "₹120 - ₹280 per piece";
+  let estimatedCost = "â‚¹120 - â‚¹280 per piece";
   let productionTurnaround = "5 to 8 Days";
   let complementaryPieces = ["Matching Scented Envelope with Custom Seal Wax", "Linen Menu Cards", "Gold Foil Table Tent Numbers"];
 
@@ -536,7 +569,7 @@ Always return strictly valid JSON corresponding precisely to these properties. D
     paperType = "400 GSM Royal Suede Infused Ivory rigid sheeting";
     printFinishes = ["24K Deep Laser Gold Hot Stamping", "Classic Inner Foil Envelope Flap Lining", "Deity Embossing"];
     expertRationale = "A celebration of eternal union deserves an heirloom. This velvet-sleeved rigid luxury box presents a deeply engaging sensory experience of weight, tactile depth, and glittering gold accents for your family and guests.";
-    estimatedCost = "₹350 - ₹950 per invite set";
+    estimatedCost = "â‚¹350 - â‚¹950 per invite set";
     productionTurnaround = "10 to 14 Days";
     complementaryPieces = ["Gilded Sweet Boxes", "Laser Cut RSVP Pocket Enclosures", "Matching Velvet Envelope Bags"];
   } else if (occasion.toLowerCase().includes('business') || occasion.toLowerCase().includes('corporate') || occasion.toLowerCase().includes('office')) {
@@ -544,7 +577,7 @@ Always return strictly valid JSON corresponding precisely to these properties. D
     paperType = "450 GSM Matte Polymerized Synthetic Smart Cardstock";
     printFinishes = ["Spot UV Gloss Lacquering", "Seamless Triple-Edge Color Gilding", "Anti-fingerprint Matte Finish"];
     expertRationale = "Ensure instantly memorable contact with high-impact corporate materials. This polymer-coated heavy stock stands out through its incredible structural rigidity and striking tactile spot varnish.";
-    estimatedCost = "₹6 - ₹15 per business card";
+    estimatedCost = "â‚¹6 - â‚¹15 per business card";
     productionTurnaround = "3 to 5 Days";
     complementaryPieces = ["Textured Letterhead Set", "Debossed Leather Ring Notebook Binder", "Branded Custom Gift Packaging Bags"];
   }
@@ -560,35 +593,55 @@ Always return strictly valid JSON corresponding precisely to these properties. D
       productionTurnaround,
       complementaryPieces
     },
-    model: "Bhairavnath Design Engine (Local Fallback)"
+    model: "Kelemat Design Engine (Local Fallback)"
   });
 });
 
 
 // FRONTEND BUILD & VITE SERVING
-async function startServer() {
-  // Expose the local assets images folder as static path so that /src/assets/images urls load beautifully
+function attachProductionStatic() {
   app.use('/src/assets/images', express.static(path.join(process.cwd(), 'src/assets/images')));
+  app.use('/assets', express.static(path.join(process.cwd(), 'public/assets')));
 
-  if (process.env.NODE_ENV !== "production") {
-    // Development mode
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: "spa",
+  const distPath = path.join(process.cwd(), 'dist');
+  app.use(express.static(distPath));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(distPath, 'index.html'), (err) => {
+      if (err) next(err);
     });
-    app.use(vite.middlewares);
-  } else {
-    // Production mode
-    const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
-  }
-
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Bhairavnath Digital Full-Stack Server running on http://localhost:${PORT}`);
   });
 }
 
-startServer();
+async function startDevServer() {
+  app.use('/src/assets/images', express.static(path.join(process.cwd(), 'src/assets/images')));
+  app.use('/assets', express.static(path.join(process.cwd(), 'public/assets')));
+
+  const { createServer: createViteServer } = await import('vite');
+  const vite = await createViteServer({
+    server: { middlewareMode: true },
+    appType: 'spa',
+  });
+  app.use(vite.middlewares);
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Kelemat Printing Press Full-Stack Server running on http://localhost:${PORT}`);
+  });
+}
+
+if (IS_PROD && !IS_VERCEL) {
+  attachProductionStatic();
+}
+
+export default app;
+
+const isDirectRun = process.argv[1]?.includes('server');
+if (isDirectRun && !IS_VERCEL) {
+  if (IS_PROD) {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Kelemat Printing Press Full-Stack Server running on http://localhost:${PORT}`);
+    });
+  } else {
+    startDevServer();
+  }
+}

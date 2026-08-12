@@ -1,87 +1,115 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Outfit", sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-red: #e63946;
+  --color-brand-emerald: #059669;
+  --color-brand-teal: #0d9488;
+  --color-brand-gold: #d4af37;
+  --color-brand-yellow: #facc15;
+  --color-brand-navy: #1e3a5f;
 }
 
 @layer utilities {
-  /* Customs for Sleek Interface premium luxury aesthetics */
-  .text-glow-purple {
-    text-shadow: 0 0 16px rgba(139, 92, 246, 0.5), 0 0 4px rgba(139, 92, 246, 0.2);
+  .text-glow-gold {
+    text-shadow: 0 0 24px rgba(250, 204, 21, 0.7), 0 2px 12px rgba(0, 0, 0, 0.4);
   }
-  .box-glow-purple {
-    box-shadow: 0 0 40px rgba(139, 92, 246, 0.12);
+  .text-glow-emerald {
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.6), 0 2px 10px rgba(0, 0, 0, 0.35);
   }
-  .box-glow-purple-strong {
-    box-shadow: 0 0 50px rgba(139, 92, 246, 0.35);
+  .text-on-fluid {
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.3);
   }
-  .sleek-border {
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .box-glow-emerald {
+    box-shadow: 0 8px 40px rgba(16, 185, 129, 0.25);
+  }
+  .box-glow-emerald-strong {
+    box-shadow: 0 12px 50px rgba(16, 185, 129, 0.35), 0 0 30px rgba(239, 68, 68, 0.15);
+  }
+  .box-glow-gold {
+    box-shadow: 0 8px 35px rgba(212, 175, 55, 0.3);
+  }
+  .gradient-text-brand {
+    background: linear-gradient(135deg, #fef08a 0%, #fbbf24 20%, #ef4444 50%, #10b981 80%, #fef08a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #090d16;
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: linear-gradient(180deg, #ef4444, #10b981, #d4af37);
   border-radius: 9px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #6366f1;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #05070c;
-  color: #f1f5f9;
   font-family: var(--font-sans);
 }
 
 body {
   overflow-x: hidden;
-  background-color: #05070c;
+  color: #fff;
 }
 
-/* Glassmorphism custom classes */
 .glass-panel {
-  background: rgba(10, 15, 30, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .glass-panel-hover {
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 .glass-panel-hover:hover {
-  background: rgba(17, 24, 48, 0.75);
-  border-color: rgba(139, 92, 246, 0.35);
-  box-shadow: 0 15px 45px -10px rgba(139, 92, 246, 0.18);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(250, 204, 21, 0.5);
+  box-shadow: 0 16px 48px rgba(239, 68, 68, 0.2), 0 0 40px rgba(16, 185, 129, 0.15);
+  transform: translateY(-3px);
 }
 
-/* Neon animations */
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.2;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.35;
-    transform: scale(1.05);
-  }
+/* Stable full-page fluid art — no animations (prevents flicker) */
+.fluid-bg-image {
+  background-image: url('/assets/kelemat-brand-bg.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transform: translateZ(0);
+}
+
+.fluid-color-mesh-static {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(239, 68, 68, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 75% 25%, rgba(16, 185, 129, 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 70% at 50% 80%, rgba(250, 204, 21, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 50% at 85% 70%, rgba(212, 175, 55, 0.22) 0%, transparent 50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .neon-gradient-bg {
-  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.12), transparent 75%);
-  animation: pulseGlow 12s infinite ease-in-out;
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.25), rgba(239, 68, 68, 0.15) 40%, transparent 70%);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }

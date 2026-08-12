@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+﻿import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Upload, Phone, CheckCircle, RefreshCw, Paperclip, AlertCircle, ShoppingBag, Sparkles } from 'lucide-react';
 
@@ -133,39 +133,39 @@ export default function CustomDesignForm({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         
         {/* Left Information Column */}
-        <div className="lg:col-span-4 flex flex-col justify-between p-6 sm:p-8 bg-purple-950/20 border border-purple-500/10 rounded-2xl relative">
-          <div className="absolute top-2 right-2 w-36 h-36 bg-purple-600/5 blur-3xl pointer-events-none" />
+        <div className="lg:col-span-4 flex flex-col justify-between p-6 sm:p-8 bg-emerald-950/20 border border-emerald-500/10 rounded-2xl relative">
+          <div className="absolute top-2 right-2 w-36 h-36 bg-red-600/5 blur-3xl pointer-events-none" />
           
           <div className="space-y-5">
-            <span className="text-[10px] font-mono tracking-widest text-[#a855f7] uppercase font-bold bg-purple-950/50 border border-purple-500/20 px-2.5 py-1 rounded inline-block">
+            <span className="text-[10px] font-mono tracking-widest text-[#10b981] uppercase font-bold bg-emerald-950/50 border border-emerald-500/20 px-2.5 py-1 rounded inline-block">
               PHYSICAL DRAWING BOARD
             </span>
             <h3 className="font-heading font-extrabold text-2xl text-white leading-tight">
               Submit Custom Print Request
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+            <p className="text-white/85 text-xs sm:text-sm leading-relaxed font-light">
               Submit your bespoke printing concept, upload draft vector templates or reference samples, set the volume quotas, and we'll reply over WhatsApp with custom quote pricing boards.
             </p>
           </div>
 
-          <div className="mt-8 border-t border-purple-500/10 pt-5 space-y-4">
+          <div className="mt-8 border-t border-emerald-500/10 pt-5 space-y-4">
             <div className="flex gap-3 text-xs sm:text-sm">
-              <CheckCircle className="w-5 h-5 text-purple-400 shrink-0" />
-              <span className="text-slate-400">100% Free Consultation</span>
+              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
+              <span className="text-white/85">100% Free Consultation</span>
             </div>
             <div className="flex gap-3 text-xs sm:text-sm">
-              <CheckCircle className="w-5 h-5 text-purple-400 shrink-0" />
-              <span className="text-slate-400">Digital Paper Spec Match</span>
+              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
+              <span className="text-white/85">Digital Paper Spec Match</span>
             </div>
             <div className="flex gap-3 text-xs sm:text-sm">
-              <CheckCircle className="w-5 h-5 text-purple-400 shrink-0" />
-              <span className="text-slate-400">Response in &lt; 2 Hours</span>
+              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
+              <span className="text-white/85">Response in &lt; 2 Hours</span>
             </div>
           </div>
         </div>
 
         {/* Right Form Input Column */}
-        <div className="lg:col-span-8 bg-zinc-950/30 border border-purple-500/10 p-6 sm:p-8 rounded-2xl relative">
+        <div className="lg:col-span-8 bg-white/10 backdrop-blur-md border border-emerald-500/10 p-6 sm:p-8 rounded-2xl relative">
           
           <AnimatePresence mode="wait">
             {!success ? (
@@ -179,9 +179,9 @@ export default function CustomDesignForm({
               >
                 {/* Title badge if prefilled by AI Recommender */}
                 {prefilledSpecDescription && (
-                  <div className="p-3.5 bg-purple-950/40 border border-purple-500/30 text-purple-200 rounded-xl flex items-center justify-between text-xs font-mono mb-4 animate-pulse">
+                  <div className="p-3.5 bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 rounded-xl flex items-center justify-between text-xs font-mono mb-4 animate-pulse">
                     <span className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-purple-400" />
+                      <Sparkles className="w-4 h-4 text-emerald-400" />
                       <span>AI Recommender template applied!</span>
                     </span>
                     <button
@@ -190,7 +190,7 @@ export default function CustomDesignForm({
                         onClearPrefilledSpec();
                         setDescribeDesign('');
                       }}
-                      className="text-slate-400 hover:text-white underline font-bold uppercase transition"
+                      className="text-white/85 hover:text-white underline font-bold uppercase transition"
                     >
                       Clear
                     </button>
@@ -200,7 +200,7 @@ export default function CustomDesignForm({
                 {/* Name & Phone Info Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-1.5">
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-1.5">
                       Your Full Name *
                     </label>
                     <input
@@ -209,23 +209,23 @@ export default function CustomDesignForm({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g., Ramesh S. Chavan"
-                      className="w-full p-3 bg-black border border-purple-500/15 focus:border-purple-500/80 rounded-xl text-sm text-slate-100 focus:outline-none"
+                      className="w-full p-3 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/80 rounded-xl text-sm text-white focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-1.5">
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-1.5">
                       WhatsApp Mobile Number *
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
+                      <Phone className="w-4 h-4 text-white/75 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g., +91 70281 11712"
-                        className="w-full pl-10 pr-3 py-3 bg-black border border-purple-500/15 focus:border-purple-500/80 rounded-xl text-sm text-slate-100 focus:outline-none"
+                        className="w-full pl-10 pr-3 py-3 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/80 rounded-xl text-sm text-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -233,7 +233,7 @@ export default function CustomDesignForm({
 
                 {/* Email (Optional) */}
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-1.5">
                     Email Address (Optional)
                   </label>
                   <input
@@ -241,13 +241,13 @@ export default function CustomDesignForm({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g., ramesh@corporate.com"
-                    className="w-full p-3 bg-black border border-purple-500/15 focus:border-purple-500/80 rounded-xl text-sm text-slate-100 focus:outline-none"
+                    className="w-full p-3 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/80 rounded-xl text-sm text-white focus:outline-none"
                   />
                 </div>
 
                 {/* Describe Concept */}
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-1.5">
                     Describe design specifications / preferences *
                   </label>
                   <textarea
@@ -256,16 +256,16 @@ export default function CustomDesignForm({
                     onChange={(e) => setDescribeDesign(e.target.value)}
                     placeholder="Provide card folding count, texture requests, spot UV wishes, wedding envelope style or sweet box alignment..."
                     rows={4}
-                    className="w-full p-3.5 bg-black border border-purple-500/15 focus:border-purple-500/80 rounded-xl text-sm text-slate-100 focus:outline-none placeholder:text-slate-700"
+                    className="w-full p-3.5 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/80 rounded-xl text-sm text-white focus:outline-none placeholder:text-slate-700"
                   />
                 </div>
 
                 {/* Volumetric quantity & Budget Tier */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-1.5 flex justify-between">
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-1.5 flex justify-between">
                       <span>Required Quantity</span>
-                      <span className="text-purple-400 font-extrabold">{quantity} PIECES</span>
+                      <span className="text-emerald-400 font-extrabold">{quantity} PIECES</span>
                     </label>
                     <input
                       type="range"
@@ -274,12 +274,12 @@ export default function CustomDesignForm({
                       step={50}
                       value={quantity}
                       onChange={(e) => setQuantity(Number(e.target.value))}
-                      className="w-full h-1.5 bg-zinc-900 rounded-lg appearance-none cursor-pointer accent-purple-500"
+                      className="w-full h-1.5 bg-zinc-900 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-1.5">
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-1.5">
                       Desired Price/Budget Target
                     </label>
                     <input
@@ -287,14 +287,14 @@ export default function CustomDesignForm({
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
                       placeholder="e.g., ₹100 - ₹250 per piece"
-                      className="w-full p-3 bg-black border border-purple-500/15 focus:border-purple-500/80 rounded-xl text-sm text-slate-100 focus:outline-none"
+                      className="w-full p-3 bg-white/15 backdrop-blur-sm border border-white/30 focus:border-emerald-500/15 focus:border-emerald-500/80 rounded-xl text-sm text-white focus:outline-none"
                     />
                   </div>
                 </div>
 
                 {/* Advanced Drag & Drop reference Image System */}
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold mb-2 flex items-center gap-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold mb-2 flex items-center gap-1.5">
                     <Paperclip className="w-3.5 h-3.5" /> Upload Reference Design Or Sample
                   </label>
                   <div
@@ -302,7 +302,7 @@ export default function CustomDesignForm({
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className={`w-full py-6 px-4 rounded-xl border border-dashed text-center cursor-pointer transition-all ${isDragging ? 'bg-purple-950/30 border-purple-400' : 'bg-black/50 border-purple-500/15 hover:border-purple-500/45 hover:bg-white/5'}`}
+                    className={`w-full py-6 px-4 rounded-xl border border-dashed text-center cursor-pointer transition-all ${isDragging ? 'bg-emerald-950/30 border-emerald-400' : 'bg-white/15 backdrop-blur-md border-emerald-500/15 hover:border-emerald-500/45 hover:bg-white/20'}`}
                   >
                     <input
                       type="file"
@@ -312,24 +312,24 @@ export default function CustomDesignForm({
                       className="hidden"
                     />
                     
-                    <Upload className="w-8 h-8 text-slate-500 mx-auto mb-2 animate-bounce" />
-                    <p className="text-xs text-slate-300 font-medium">
-                      Drag & Drop reference image, or <span className="text-purple-400 underline decoration-purple-500">browse folders</span>
+                    <Upload className="w-8 h-8 text-white/75 mx-auto mb-2 animate-bounce" />
+                    <p className="text-xs text-white/90 font-medium">
+                      Drag & Drop reference image, or <span className="text-emerald-400 underline decoration-emerald-500">browse folders</span>
                     </p>
-                    <span className="text-[10px] text-slate-500 tracking-wider">
+                    <span className="text-[10px] text-white/75 tracking-wider">
                       PNG, JPG supported (Auto Compressed on frontend)
                     </span>
                   </div>
 
                   {/* Attachment Preview rendering */}
                   {referenceBase64 && (
-                    <div className="flex items-center justify-between p-3.5 bg-purple-950/25 border border-purple-500/15 rounded-xl mt-3">
+                    <div className="flex items-center justify-between p-3.5 bg-emerald-950/25 border border-emerald-500/15 rounded-xl mt-3">
                       <div className="flex items-center gap-3">
                         <img 
                           src={referenceBase64} 
                           alt="preview" 
                           referrerPolicy="no-referrer"
-                          className="w-12 h-12 rounded object-cover border border-purple-500/30" 
+                          className="w-12 h-12 rounded object-cover border border-emerald-500/30" 
                         />
                         <div className="text-left">
                           <span className="text-xs text-white block truncate max-w-xs">{imageName || "Reference Attachment"}</span>
@@ -363,7 +363,7 @@ export default function CustomDesignForm({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-4.5 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 rounded-xl text-white font-heading text-sm font-bold tracking-wider hover:from-purple-500 hover:to-indigo-500 transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
+                  className="w-full py-4.5 bg-gradient-to-r from-red-600 via-fuchsia-600 to-emerald-600 rounded-xl text-white font-heading text-sm font-bold tracking-wider hover:from-emerald-500 hover:to-indigo-500 transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
                 >
                   {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShoppingBag className="w-4 h-4" />}
                   <span>{busy ? "Registering Request..." : "Submit Bespoke Concept Sheet"}</span>
@@ -375,7 +375,7 @@ export default function CustomDesignForm({
                 key="success"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="py-16 text-center text-slate-300"
+                className="py-16 text-center text-white/90"
               >
                 <div className="w-20 h-20 rounded-full bg-emerald-950/50 border border-emerald-500/40 flex items-center justify-center mx-auto mb-6">
                   <motion.div
@@ -390,14 +390,14 @@ export default function CustomDesignForm({
                 <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-3">
                   Printing Request Confirmed!
                 </h3>
-                <p className="max-w-md mx-auto text-slate-400 text-sm leading-relaxed mb-8">
-                  Thank you! Your custom drawing specification sheet and matching attachments have been sent safely to Piyush and the Bhairavnath pre-press team.
+                <p className="max-w-md mx-auto text-white/85 text-sm leading-relaxed mb-8">
+                  Thank you! Your custom drawing specification sheet and matching attachments have been sent safely to Piyush and the Kelemat pre-press team.
                 </p>
 
                 <button
                   type="button"
                   onClick={() => setSuccess(false)}
-                  className="px-6 py-3 border border-purple-500/20 hover:border-purple-500 text-purple-300 hover:text-white rounded-xl font-heading text-xs font-bold tracking-wide transition-colors uppercase bg-[#180e22]/50"
+                  className="px-6 py-3 border border-emerald-500/20 hover:border-emerald-500 text-emerald-300 hover:text-white rounded-xl font-heading text-xs font-bold tracking-wide transition-colors uppercase bg-[#180e22]/50"
                 >
                   Submit Another Request
                 </button>

@@ -1,4 +1,4 @@
-import { GalleryItem } from '../types';
+﻿import { GalleryItem } from '../types.js';
 
 // Unsplash high-quality image IDs mapped to specific sub-categories for realistic visualization
 const UNSPLASH_IMAGES_BY_SUB_CATEGORY: Record<string, string[]> = {
@@ -166,7 +166,7 @@ const INDIAN_BRANDS = [
   "Morya Food Products", "Pragati Coaching Classes", "Balaji Textiles Wai", 
   "Dharmanandan Silk Mills", "Bhavani Steels Satara", "Panchgani Agro-Foods", 
   "Pratapgad Residency", "Krishnakunj Developers", "Raje Heritage Lodge", 
-  "Bhairavnath Sugar Mills"
+  "Kelemat Sugar Mills"
 ];
 
 const ITEM_ADJECTIVES = [

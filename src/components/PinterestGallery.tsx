@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Heart, ZoomIn, Eye, ThumbsUp, X, HeartHandshake, 
@@ -155,13 +155,13 @@ export default function PinterestGallery({
     <div className="w-full max-w-7xl mx-auto px-6 py-12" id="gallery-pinterest-section">
       {/* Title & Filter Header */}
       <div className="text-center mb-12">
-        <span className="text-[11px] font-mono font-bold tracking-widest text-[#a855f7] uppercase block mb-2">
+        <span className="text-[11px] font-mono font-bold tracking-widest text-[#10b981] uppercase block mb-2">
           REAL-TIME DESIGN INSPIRATIONS
         </span>
         <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-4">
-          Bhairavnath Pinterest Portfolio
+          Kelemat Pinterest Portfolio
         </h2>
-        <p className="max-w-xl mx-auto text-slate-500 text-xs sm:text-sm mb-8">
+        <p className="max-w-xl mx-auto text-white/75 text-xs sm:text-sm mb-8">
           Browse through hundreds of real physical printing projects delivered to esteemed families and businesses, featuring custom gold embossing, spot-UV lacquers, and heavy imported textured cards.
         </p>
       </div>
@@ -173,10 +173,10 @@ export default function PinterestGallery({
         <div className="block lg:hidden mb-2 w-full">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="w-full p-3.5 bg-zinc-950/80 border border-purple-500/25 text-slate-200 hover:text-white rounded-xl font-heading text-xs uppercase font-extrabold tracking-widest flex items-center justify-between transition-all"
+            className="w-full p-3.5 bg-white/15 backdrop-blur-md border border-white/30 text-white hover:text-white rounded-xl font-heading text-xs uppercase font-extrabold tracking-widest flex items-center justify-between transition-all"
           >
             <span className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-purple-400" />
+              <Compass className="w-4 h-4 text-emerald-400" />
               Filter Option: {activeCategoryId === 'all' ? 'All Portfolios' : SERVICES_DATA.find(c => c.id === activeCategoryId)?.title}
               {activeSubServiceId ? ` › ${SERVICES_DATA.flatMap(c => c.items).find(s => s.id === activeSubServiceId)?.name}` : ''}
             </span>
@@ -189,17 +189,17 @@ export default function PinterestGallery({
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden mt-2 p-4 rounded-xl bg-zinc-950 border border-purple-500/20 space-y-4 max-h-[70vh] overflow-y-auto"
+                className="overflow-hidden mt-2 p-4 rounded-xl bg-white/15 backdrop-blur-md border border-emerald-500/20 space-y-4 max-h-[70vh] overflow-y-auto"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-purple-500/10">
-                  <span className="font-heading text-[10px] uppercase tracking-wider text-purple-400 font-bold">Select Service Group</span>
+                <div className="flex items-center justify-between pb-2 border-b border-emerald-500/10">
+                  <span className="font-heading text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Select Service Group</span>
                   <button
                     onClick={() => {
                       setActiveCategoryId("all");
                       setActiveSubServiceId(null);
                       setMobileMenuOpen(false);
                     }}
-                    className="text-[10px] font-mono text-purple-400 hover:text-white font-bold uppercase transition-colors"
+                    className="text-[10px] font-mono text-emerald-400 hover:text-white font-bold uppercase transition-colors"
                   >
                     Reset & Show All
                   </button>
@@ -216,14 +216,14 @@ export default function PinterestGallery({
                         }}
                         className={`w-full text-left p-2.5 rounded-lg border flex items-center gap-2.5 ${
                           activeCategoryId === cat.id && !activeSubServiceId
-                            ? 'bg-purple-900/30 border-purple-500/30 text-purple-300'
-                            : 'bg-black/30 border-white/5 text-slate-400'
+                            ? 'bg-emerald-900/30 border-emerald-500/30 text-emerald-300'
+                            : 'bg-white/10 backdrop-blur-sm border-white/5 text-white/85'
                         }`}
                       >
-                        <div className="p-1 rounded bg-zinc-900">{getCategoryIcon(cat.iconName)}</div>
+                        <div className="p-1 rounded bg-white/20 backdrop-blur-sm">{getCategoryIcon(cat.iconName)}</div>
                         <span className="font-heading text-xs uppercase font-bold tracking-wide">{cat.title}</span>
                       </button>
-                      <div className="pl-4 space-y-1.5 border-l border-purple-500/10 ml-3">
+                      <div className="pl-4 space-y-1.5 border-l border-emerald-500/10 ml-3">
                         {cat.items.map((sub) => (
                           <button
                             key={sub.id}
@@ -234,8 +234,8 @@ export default function PinterestGallery({
                             }}
                             className={`w-full text-left p-2 rounded-md text-[11px] font-heading font-semibold ${
                               activeSubServiceId === sub.id
-                                ? 'bg-purple-950/40 text-purple-300 border border-purple-500/15'
-                                : 'text-slate-500 hover:text-slate-300'
+                                ? 'bg-emerald-950/40 text-emerald-300 border border-emerald-500/15'
+                                : 'text-white/75 hover:text-white/90'
                             }`}
                           >
                             {sub.name}
@@ -251,9 +251,9 @@ export default function PinterestGallery({
         </div>
 
         {/* Desktop View Sidebar Panel */}
-        <div className="hidden lg:block lg:col-span-3 bg-zinc-950/30 border border-purple-500/10 rounded-2xl p-4.5 space-y-4 lg:sticky lg:top-24 select-none">
-          <div className="flex items-center justify-between pb-3.5 border-b border-purple-500/10">
-            <span className="font-heading text-xs uppercase font-extrabold tracking-wider text-purple-400">
+        <div className="hidden lg:block lg:col-span-3 bg-white/10 backdrop-blur-md border border-emerald-500/10 rounded-2xl p-4.5 space-y-4 lg:sticky lg:top-24 select-none">
+          <div className="flex items-center justify-between pb-3.5 border-b border-emerald-500/10">
+            <span className="font-heading text-xs uppercase font-extrabold tracking-wider text-emerald-400">
               Department Grid
             </span>
             <button
@@ -263,8 +263,8 @@ export default function PinterestGallery({
               }}
               className={`text-[9.5px] font-mono font-extrabold uppercase tracking-widest px-2.5 py-1 rounded transition-all ${
                 activeCategoryId === "all"
-                  ? "bg-purple-950/40 border border-purple-500/35 text-purple-400"
-                  : "text-slate-500 hover:text-white border border-transparent"
+                  ? "bg-emerald-950/40 border border-emerald-500/35 text-emerald-400"
+                  : "text-white/75 hover:text-white border border-transparent"
               }`}
             >
               All Items
@@ -284,13 +284,13 @@ export default function PinterestGallery({
                     }}
                     className={`p-2.5 rounded-xl border flex items-center justify-between cursor-pointer group transition-all duration-300 ${
                       isMainActive && !activeSubServiceId
-                        ? 'bg-gradient-to-r from-purple-900/50 to-indigo-900/50 border-purple-500/40 text-white'
-                        : 'bg-black/35 border-white/5 text-slate-400 hover:text-white hover:border-purple-500/20'
+                        ? 'bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border-emerald-500/40 text-white'
+                        : 'bg-white/15 backdrop-blur-sm border-white/5 text-white/85 hover:text-white hover:border-emerald-500/20'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className={`p-1.5 rounded transition-all ${
-                        isMainActive ? 'bg-purple-600/20 text-purple-400' : 'bg-zinc-900 text-slate-500 group-hover:text-purple-400'
+                        isMainActive ? 'bg-red-600/20 text-emerald-400' : 'bg-white/15 text-white/75 group-hover:text-emerald-400'
                       }`}>
                         {getCategoryIcon(cat.iconName)}
                       </div>
@@ -304,7 +304,7 @@ export default function PinterestGallery({
                         e.stopPropagation();
                         setExpandedCats(prev => ({ ...prev, [cat.id]: !prev[cat.id] }));
                       }}
-                      className="p-1 hover:bg-white/5 rounded text-slate-500 hover:text-white transition-all outline-none"
+                      className="p-1 hover:bg-white/20 rounded text-white/75 hover:text-white transition-all outline-none"
                     >
                       {isExpanded ? (
                         <ChevronUp className="w-3.5 h-3.5" />
@@ -320,7 +320,7 @@ export default function PinterestGallery({
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden pl-3 space-y-1 border-l border-purple-500/10 ml-5"
+                        className="overflow-hidden pl-3 space-y-1 border-l border-emerald-500/10 ml-5"
                       >
                         {cat.items.map((sub) => {
                           const isSubActive = activeSubServiceId === sub.id;
@@ -333,13 +333,13 @@ export default function PinterestGallery({
                               }}
                               className={`w-full text-left p-2 rounded-lg text-[10.5px] font-heading font-semibold tracking-wide flex items-center justify-between transition-all group ${
                                 isSubActive
-                                  ? 'bg-purple-950/40 border border-purple-500/25 text-purple-300'
-                                  : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'
+                                  ? 'bg-emerald-950/40 border border-emerald-500/25 text-emerald-300'
+                                  : 'text-white/75 hover:text-white/90 hover:bg-white/20'
                               }`}
                             >
                               <span className="truncate pr-1.5">{sub.name}</span>
                               <ArrowRight className={`w-3 h-3 shrink-0 transition-transform ${
-                                isSubActive ? 'translate-x-0.5 text-purple-400' : 'opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5'
+                                isSubActive ? 'translate-x-0.5 text-emerald-400' : 'opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5'
                               }`} />
                             </button>
                           );
@@ -356,10 +356,10 @@ export default function PinterestGallery({
         {/* Right Gallery Portfolio Shelf */}
         <div className="lg:col-span-9 w-full">
           {filteredItems.length === 0 ? (
-            <div className="text-center py-24 bg-zinc-950/40 border border-purple-500/5 rounded-2xl flex flex-col items-center justify-center p-6">
-              <Sparkle className="w-8 h-8 text-slate-600 mb-3 animate-spin duration-3000" />
-              <h3 className="font-heading font-extrabold text-base text-slate-300">No Prints Catalogued</h3>
-              <p className="text-slate-500 text-xs max-w-xs mt-1.5 font-light leading-relaxed">
+            <div className="text-center py-24 bg-white/12 backdrop-blur-md border border-emerald-500/5 rounded-2xl flex flex-col items-center justify-center p-6">
+              <Sparkle className="w-8 h-8 text-white/60 mb-3 animate-spin duration-3000" />
+              <h3 className="font-heading font-extrabold text-base text-white/90">No Prints Catalogued</h3>
+              <p className="text-white/75 text-xs max-w-xs mt-1.5 font-light leading-relaxed">
                 We're actively updating our portfolio desk with raw photos of our recent deliveries. Choose another department.
               </p>
             </div>
@@ -371,10 +371,10 @@ export default function PinterestGallery({
                   <div
                     key={item.id}
                     onClick={() => setLightboxItem(item)}
-                    className="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer border border-purple-500/10 p-2.5 bg-zinc-950/20 hover:border-purple-500/30 transition-all duration-300 transform-gpu"
+                    className="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer border border-emerald-500/10 p-2.5 bg-white/10 backdrop-blur-sm hover:border-emerald-500/30 transition-all duration-300 transform-gpu"
                   >
                     {/* Image Preview */}
-                    <div className="overflow-hidden rounded-xl relative bg-zinc-900 aspect-auto">
+                    <div className="overflow-hidden rounded-xl relative bg-white/10 backdrop-blur-sm aspect-auto">
                       <img
                         src={item.imageUrl}
                         alt={item.title}
@@ -384,32 +384,32 @@ export default function PinterestGallery({
                       />
 
                       {/* Shimmer layout overlay on hover */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-5">
+                      <div className="absolute inset-0 bg-gradient-to-t from-red-600/60 via-emerald-600/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-5">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[9.5px] font-mono uppercase bg-purple-900 border border-purple-500/30 text-purple-200 px-2 py-0.5 rounded-md font-bold tracking-widest">
+                          <span className="text-[9.5px] font-mono uppercase bg-emerald-900 border border-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-md font-bold tracking-widest">
                             {item.category}
                           </span>
                           <div className="flex items-center gap-2">
-                            <ZoomIn className="w-5 h-5 text-slate-300 hover:text-white transition-colors" />
+                            <ZoomIn className="w-5 h-5 text-white/90 hover:text-white transition-colors" />
                           </div>
                         </div>
 
                         <h4 className="font-heading font-extrabold text-[#f3f4f6] text-base mb-1.5 leading-snug">
                           {item.title}
                         </h4>
-                        <p className="text-slate-300 text-xs leading-relaxed font-light mb-4 text-slate-400">
+                        <p className="text-white/90 text-xs leading-relaxed font-light mb-4 text-white/85">
                           {item.description}
                         </p>
 
-                        <div className="flex items-center justify-between border-t border-purple-500/15 pt-3">
-                          <span className="text-[11px] font-mono text-slate-500">
+                        <div className="flex items-center justify-between border-t border-emerald-500/15 pt-3">
+                          <span className="text-[11px] font-mono text-white/75">
                             PHOTO SAMPLE
                           </span>
                           
                           {/* Like Action */}
                           <button
                             onClick={(e) => handleLike(e, item.id)}
-                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-full transition-all ${isCurrentlyLiked ? 'bg-fuchsia-950/50 border border-fuchsia-500/40 text-fuchsia-400' : 'bg-white/5 border border-white/10 hover:border-purple-500/30 text-slate-300 hover:text-purple-400'}`}
+                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-full transition-all ${isCurrentlyLiked ? 'bg-fuchsia-950/50 border border-fuchsia-500/40 text-fuchsia-400' : 'bg-white/5 border border-white/10 hover:border-emerald-500/30 text-white/90 hover:text-emerald-400'}`}
                           >
                             <Heart className={`w-3.5 h-3.5 ${isCurrentlyLiked ? 'fill-fuchsia-400 text-fuchsia-400 animate-pulse' : ''}`} />
                             <span>{item.likes} Likes</span>
@@ -433,7 +433,7 @@ export default function PinterestGallery({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-6 backdrop-blur-lg"
+            className="fixed inset-0 bg-white/20 backdrop-blur-xl z-50 flex items-center justify-center p-6 backdrop-blur-lg"
             onClick={() => setLightboxItem(null)}
           >
             <motion.div
@@ -446,13 +446,13 @@ export default function PinterestGallery({
               {/* Close Button */}
               <button
                 onClick={() => setLightboxItem(null)}
-                className="absolute top-4 right-4 z-10 p-2 bg-[#1b0e36]/90 border border-purple-500/30 text-slate-400 hover:text-white rounded-xl transition-all"
+                className="absolute top-4 right-4 z-10 p-2 bg-[#1b0e36]/90 border border-emerald-500/30 text-white/85 hover:text-white rounded-xl transition-all"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Zoom Image container */}
-              <div className="w-full sm:w-7/12 bg-black flex items-center justify-center">
+              <div className="w-full sm:w-7/12 bg-white/10 backdrop-blur-md flex items-center justify-center">
                 <img
                   src={lightboxItem.imageUrl}
                   alt={lightboxItem.title}
@@ -464,29 +464,29 @@ export default function PinterestGallery({
               {/* Spec text details panel */}
               <div className="w-full sm:w-5/12 p-6 sm:p-8 flex flex-col justify-between bg-[#04040a]">
                 <div className="space-y-4">
-                  <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-purple-400 bg-purple-950/30 border border-purple-500/20 px-2.5 py-1 rounded inline-block">
+                  <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 px-2.5 py-1 rounded inline-block">
                     {lightboxItem.category}
                   </span>
                   <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-wide leading-tight">
                     {lightboxItem.title}
                   </h3>
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+                  <p className="text-white/85 text-xs sm:text-sm leading-relaxed font-light">
                     {lightboxItem.description}
                   </p>
                 </div>
 
-                <div className="border-t border-purple-500/10 pt-5 mt-5">
+                <div className="border-t border-emerald-500/10 pt-5 mt-5">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono text-slate-500">
+                    <span className="text-xs font-mono text-white/75">
                       COMMUNITY RATING
                     </span>
-                    <span className="text-xs font-mono text-[#a855f7] font-bold">
+                    <span className="text-xs font-mono text-[#10b981] font-bold">
                       {lightboxItem.likes} APPRECIATIONS
                     </span>
                   </div>
 
                   {/* High Quality verification badge */}
-                  <div className="flex items-center gap-3.5 p-3.5 bg-purple-500/5 border border-purple-500/10 rounded-xl mb-4 text-[#a855f7]">
+                  <div className="flex items-center gap-3.5 p-3.5 bg-emerald-500/5 border border-emerald-500/10 rounded-xl mb-4 text-[#10b981]">
                     <HeartHandshake className="w-5 h-5 shrink-0" />
                     <p className="text-[11.5px] leading-snug">
                       This sample was completely printed on site at our factory press using Heidelberg offsets.
@@ -497,7 +497,7 @@ export default function PinterestGallery({
                     onClick={(e) => {
                       handleLike(e, lightboxItem.id);
                     }}
-                    className="w-full py-3.5 bg-purple-600 rounded-xl font-heading text-xs sm:text-sm font-bold text-white tracking-wide hover:bg-purple-500 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-500/15"
+                    className="w-full py-3.5 bg-red-600 rounded-xl font-heading text-xs sm:text-sm font-bold text-white tracking-wide hover:bg-emerald-500 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/15"
                   >
                     <ThumbsUp className="w-4 h-4" />
                     <span>Appreciate Design</span>
